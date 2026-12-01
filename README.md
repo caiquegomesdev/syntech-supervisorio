@@ -1,0 +1,39 @@
+# Syntech · Supervisório de OPs
+
+Supervisório para acompanhar as Ordens de Produção (Montagem de Quadros/Kits) e as Ordens de Serviço no Sankhya ERP.
+
+**Demo online:** abra o `index.html` publicado no GitHub Pages. Todos os dados da demo são fictícios.
+
+## O que tem
+
+- **Tela inicial dos colaboradores**: cada pessoa toca no próprio nome e vê só as OPs e OS atribuídas a ela, separadas em Atrasadas, Para hoje e Próximas.
+- **Visão gestor**
+  - **Andamento**: uma linha por OP com a sequência Abertura → Orçamento → Solicitação → NF MP → NF PA → OS, tempo de cada passo e prazo.
+  - **Calendário** com o prazo das OPs e a previsão das OS.
+  - **Planejado x realizado** e "O quê / Onde / Quem / Quando" no detalhe de cada OP.
+  - Indicadores **Para hoje** e **Sem responsável**, com aviso de OPs aguardando planejamento.
+  - **Kanban** por etapa, **Painel** com indicadores e tempo médio por processo, **Grade** com colunas configuráveis.
+  - Atribuição de responsável (individual ou em lote).
+- **Tela cheia** para TV da linha, alternando entre as etapas.
+- **Cores por situação**: laranja em andamento, amarelo atenção, vermelho crítico, verde concluído.
+- Personalização completa (tema, etapas, cartões, alertas, equipe) salva no navegador.
+
+## Estrutura
+
+| Arquivo | Uso |
+|---|---|
+| `index.html` | Demo standalone (dados fictícios), publicada no GitHub Pages |
+| `dashSupervisorioOP.jsp` | Componente para publicar como dashboard HTML5/JSP no Sankhya |
+| `syntech_logo.svg` | Logo Syntech |
+
+## Publicar no Sankhya
+
+1. Crie o componente de BI com `dashSupervisorioOP.jsp`.
+2. Na primeira abertura, o assistente em **Personalizar > Fonte de dados** localiza as tabelas (OP, itens e OS) pelo dicionário de dados (TDDTAB/TDDCAM) e mapeia os campos pela descrição.
+3. Confira o mapeamento e salve.
+
+O componente é **somente leitura** por padrão. A gravação do responsável da OP fica desligada e deve ser validada em poucas OPs antes de usar.
+
+## Tecnologia
+
+HTML, CSS e JavaScript puros em um único arquivo, sem dependências externas. Consultas Oracle via `executeQuery` do Sankhya, em fila serializada e paginadas em blocos de 1000 registros.

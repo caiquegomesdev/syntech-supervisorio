@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 48" width="460" height="96">
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="#1F1F22"/>
+  <path d="M33 14 H21 a5 5 0 0 0 0 10 h6 a5 5 0 0 1 0 10 H15" fill="none" stroke="#F57F26" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="33" cy="14" r="3" fill="#FFF200"/>
+  <circle cx="15" cy="34" r="3" fill="#FFF200"/>
+  <text x="56" y="33" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" letter-spacing="-0.5"><tspan font-weight="800" fill="#1F1F22">Syn</tspan><tspan font-weight="500" fill="#F57F26">tech</tspan></text>
+</svg>
