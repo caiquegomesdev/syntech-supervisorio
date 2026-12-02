@@ -6,7 +6,7 @@ Supervisório para acompanhar as Ordens de Produção (Montagem de Quadros/Kits)
 
 ## Acesso à demo
 
-A tela inicial mostra 25 usuários: o administrador Caíque Gomes, os gestores Julia, João, Bruno e Bianca e 19 colaboradores fictícios. Toque no nome e entre com o usuário sugerido e a senha **1234**.
+A tela inicial mostra 25 usuários: o administrador Caíque Gomes, os gestores Julia, João, Bruno, Bianca e Felipe e 19 colaboradores fictícios. Toque no nome e entre com o usuário sugerido e a senha **1234**.
 
 - **Administrador** (Caíque Gomes, usuário `caique.gomes`) acessa também Equipe, Integrações e Fonte de dados.
 - **Gestores** abrem a visão completa e podem personalizar.
