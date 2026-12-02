@@ -46,6 +46,7 @@ button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
 #pad .e{visibility:hidden}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#0f1012;z-index:20;text-align:center}
 #load b{display:block;font-size:20px;margin-bottom:6px}#load span{color:var(--mu)}
+#pnl{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1280px,94vw);height:min(780px,86vh);display:flex;flex-direction:column;padding:0;overflow:hidden;z-index:30}#pnl[hidden]{display:none}#pnl .ph{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--ln)}#pnl .ph b{margin-right:auto}#pnl .ph a{color:#FFB27A;font-weight:600}#pnl .x{border:0;background:none;color:var(--ink);font-size:24px;width:40px;height:40px;cursor:pointer}#pnl iframe{flex:1;border:0;background:#fff;width:100%}#pnl p{padding:24px;margin:0}
 #hint{left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;font-size:14px;display:none;pointer-events:none}
 @media(max-width:760px){#top .t span{display:none}#info{top:auto;bottom:76px;max-height:38vh}#help{display:none}#step{max-width:30vw}#pad{bottom:calc(38vh + 90px)}}
 </style>
@@ -70,6 +71,7 @@ button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
 <div id="help" class="ui glass"></div>
 <div id="pad" class="ui"><span class="e"></span><button data-k="f" aria-label="Frente">&#9650;</button><span class="e"></span><button data-k="l" aria-label="Esquerda">&#9664;</button><button data-k="b" aria-label="Trás">&#9660;</button><button data-k="r" aria-label="Direita">&#9654;</button></div>
 <div id="hint" class="ui glass"></div>
+<div id="pnl" class="ui glass" hidden><div class="ph"><b>Painel da linha · Syntech</b><a href="https://caiquegomesdev.github.io/syntech-supervisorio/" target="_blank" rel="noopener">Abrir em nova aba</a><button id="pnlX" class="x" aria-label="Fechar">×</button></div><iframe id="pnlF" title="Syntech"></iframe><p id="pnlMsg" hidden>Nesta visualização o painel não pode ser incorporado. Abra pelo link acima ou acesse a visita 3D pelo GitHub Pages, onde a TV mostra o Syntech ao vivo.</p></div>
 <script>
 window.__go=function(){
 "use strict";
@@ -77,7 +79,7 @@ var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var T=THREE;
 /* ---------------- renderer, cena, câmera ---------------- */
-var host=$("c"),R=new T.WebGLRenderer({antialias:true,powerPreference:"high-performance",preserveDrawingBuffer:!!window.__cap});R.xr.enabled=true;var MOB=/Android|iPhone|iPad|Quest|Mobile/i.test(navigator.userAgent);
+var host=$("c"),R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance",preserveDrawingBuffer:!!window.__cap});R.xr.enabled=true;var MOB=/Android|iPhone|iPad|Quest|Mobile/i.test(navigator.userAgent);
 R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.setSize(host.clientWidth,host.clientHeight);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=0.85;
 host.appendChild(R.domElement);R.domElement.tabIndex=0;
@@ -143,11 +145,11 @@ var mWall=M("#dcd5c9",0.95),mBand=M("#8f9497",0.85),mConcCol=M("#cfc8bd",0.9),mS
  mLineY=new T.MeshBasicMaterial({color:0xFFD400}),mLineW=new T.MeshBasicMaterial({color:0xffffff}),mLineG=new T.MeshBasicMaterial({color:0x16A34A});
 /* ---------------- prédio (comum) ---------------- */
 var GB=new T.Group(),GP=new T.Group(),GH=new T.Group(),GR=new T.Group();SC.add(GB,GP,GH,GR);
-var gnd=add(GB,new T.PlaneGeometry(160,120),new T.MeshStandardMaterial({map:tAsph,roughness:0.95,color:0x8a8a86}),0,-0.02,0,0,false);gnd.rotation.x=-Math.PI/2;
-var flo=add(GB,new T.PlaneGeometry(40,20),new T.MeshStandardMaterial({map:tConc,normalMap:tConcN,normalScale:new T.Vector2(0.5,0.5),roughness:0.82,envMapIntensity:0.25}),0,0,0,0,false);flo.rotation.x=-Math.PI/2;
+var gnd=add(GB,new T.PlaneGeometry(160,120),new T.MeshStandardMaterial({map:tAsph,roughness:0.95,color:0x8a8a86}),0,-0.02,0,0,false);gnd.rotation.x=-Math.PI/2;gnd.name="chao_externo";
+var flo=add(GB,new T.PlaneGeometry(40,20),new T.MeshStandardMaterial({map:tConc,normalMap:tConcN,normalScale:new T.Vector2(0.5,0.5),roughness:0.82,envMapIntensity:0.25}),0,0,0,0,false);flo.rotation.x=-Math.PI/2;flo.name="piso";
 var H=8;
-function wallX(x0,x1,z,th){var w=x1-x0,c=W((x0+x1)/2,z);B(GB,w,H,th,mWall,c[0],H/2,c[1]);B(GB,w,1.3,th+0.04,mBand,c[0],0.65,c[1]);}
-function wallZ(z0,z1,x,th){var d=z1-z0,c=W(x,(z0+z1)/2);B(GB,th,H,d,mWall,c[0],H/2,c[1]);B(GB,th+0.04,1.3,d,mBand,c[0],0.65,c[1]);}
+function wallX(x0,x1,z,th){var w=x1-x0,c=W((x0+x1)/2,z);B(GB,w,H,th,mWall,c[0],H/2,c[1]).name="parede";B(GB,w,1.3,th+0.04,mBand,c[0],0.65,c[1]);}
+function wallZ(z0,z1,x,th){var d=z1-z0,c=W(x,(z0+z1)/2);B(GB,th,H,d,mWall,c[0],H/2,c[1]).name="parede";B(GB,th+0.04,1.3,d,mBand,c[0],0.65,c[1]);}
 wallX(0,40,-0.15,0.3);wallZ(0,20,-0.15,0.3);wallZ(0,9.3,40.15,0.3);wallZ(15,20,40.15,0.3);
 (function(){var c=W(40.15,12.15);B(GB,0.3,H-4.6,5.7,mWall,c[0],4.6+(H-4.6)/2,c[1]);B(GB,0.32,0.35,5.9,mYel,c[0],4.45,c[1]);B(GB,0.35,4.6,0.18,mYel,c[0],2.3,W(0,9.25)[1]);B(GB,0.35,4.6,0.18,mYel,c[0],2.3,W(0,15.05)[1]);
  var rl=B(GB,0.5,0.5,5.9,mSteel,c[0]+0.1,4.75,c[1]);})();
@@ -158,7 +160,7 @@ for(x=3;x<38;x+=6.66){var p2=W(x,0);for(var k=0;k<3;k++)B(GB,2.6,0.08,0.12,mDark
 for(x=0;x<=40;x+=5){var tb=W(x,10);B(GR,0.18,0.45,20.4,mSteel,tb[0],H+0.2,tb[1]);B(GR,0.12,0.12,20.4,mSteel,tb[0],H-0.55,tb[1]);
  for(var zz=0.5;zz<20;zz+=2.5){var dg=B(GR,0.08,0.9,0.08,mSteel,tb[0],H-0.15,W(0,zz)[1]);dg.rotation.x=0.6;}}
 for(var zp=1;zp<20;zp+=3.2){var pp=W(20,zp);B(GR,40.4,0.12,0.12,mSteel,pp[0],H+0.48,pp[1]);}
-[[6,4],[16,4],[26,4],[34,4],[6,13],[16,13],[26,13],[34,13]].forEach(function(q){var l=W(q[0],q[1]);CY(GR,0.02,0.02,1.1,mDark,l[0],H-0.55,l[1],6);var lp=CY(GR,0.42,0.3,0.32,M("#d9dde0",0.4,0.6),l[0],H-1.2,l[1],20);var em=add(GR,new T.CircleGeometry(0.28,20),new T.MeshBasicMaterial({color:0xfffbe8}),l[0],H-1.37,l[1],0,false);em.rotation.x=Math.PI/2;});
+[[6,4],[16,4],[26,4],[34,4],[6,13],[16,13],[26,13],[34,13]].forEach(function(q){var l=W(q[0],q[1]);CY(GR,0.02,0.02,1.1,mDark,l[0],H-0.55,l[1],6);var lp=CY(GR,0.42,0.3,0.32,M("#d9dde0",0.4,0.6),l[0],H-1.2,l[1],20);var em=add(GR,new T.CircleGeometry(0.28,20),new T.MeshBasicMaterial({color:0xfffbe8}),l[0],H-1.37,l[1],0,false);em.rotation.x=Math.PI/2;em.name="lampada";});
 /* ---------------- estantes de motores (comum) ---------------- */
 var motorGeo=new T.CylinderGeometry(0.16,0.16,0.42,14),motorCols=["#c8161d","#1f4f93","#2a2c30","#F57F26","#6e7378","#2E8B4F"];
 function rack(g,x0,z0,w,d,h,col,fill){var c=W(x0+w/2,z0+d/2),mc=M(col,0.5,0.3);
@@ -202,7 +204,7 @@ function skid(stage){var g=new T.Group();blob(g,0,0,3.6,2.6);
  return g;}
 function person(g,x,z,ry,sit){var p=new T.Group(),q=W(x,z);blob(p,0,0,0.9,0.9);var lh=sit?0.5:0.85;CY(p,0.09,0.08,lh,mPants,-0.1,lh/2,0);CY(p,0.09,0.08,lh,mPants,0.1,lh/2,0);CY(p,0.2,0.18,0.62,mShirt,0,lh+0.31,0);add(p,new T.SphereGeometry(0.12,16,12),mSkin,0,lh+0.75,0);var hm=add(p,new T.SphereGeometry(0.135,16,10,0,Math.PI*2,0,Math.PI/2),mHelm,0,lh+0.78,0);
  var a1=CY(p,0.05,0.05,0.55,mShirt,-0.25,lh+0.25,0.1);a1.rotation.x=-0.6;var a2=CY(p,0.05,0.05,0.55,mShirt,0.25,lh+0.25,0.1);a2.rotation.x=-0.6;
- if(sit)p.position.y=0;p.position.set(q[0],0,q[1]);p.rotation.y=ry||0;g.add(p);return p;}
+ p.name="pessoa";if(sit)p.position.y=0;p.position.set(q[0],0,q[1]);p.rotation.y=ry||0;g.add(p);return p;}
 /* ---------------- proposta ---------------- */
 function floorRect(g,x0,z0,x1,z1,mat,y){var c=W((x0+x1)/2,(z0+z1)/2),m=add(g,new T.PlaneGeometry(x1-x0,z1-z0),mat,c[0],y||0.006,c[1],0,false);m.rotation.x=-Math.PI/2;return m;}
 function lineRect(g,x0,z0,x1,z1,mat,w){w=w||0.1;floorRect(g,x0,z0,x1,z0+w,mat,0.01);floorRect(g,x0,z1-w,x1,z1,mat,0.01);floorRect(g,x0,z0,x0+w,z1,mat,0.01);floorRect(g,x1-w,z0,x1,z1,mat,0.01);}
@@ -220,7 +222,7 @@ var ST=[{x:3.3,n:"0",t:"Kit da ordem"},{x:9,n:"1",t:"Base"},{x:15,n:"2",t:"Monta
 ST.forEach(function(s,i){var p=W(s.x,13);
  if(i===0){var cart=new T.Group();B(cart,1.4,0.04,0.8,mSteel,0,0.35,0);B(cart,1.4,0.04,0.8,mSteel,0,0.85,0);[[-0.68,-0.38],[0.68,-0.38],[-0.68,0.38],[0.68,0.38]].forEach(function(o){B(cart,0.04,0.9,0.04,mSteel,o[0],0.5,o[1]);var w=CY(cart,0.06,0.06,0.04,mRubber,o[0],0.06,o[1]);w.rotation.x=Math.PI/2;});
   for(var b=0;b<3;b++){B(cart,0.4,0.22,0.6,mOrg,-0.45+b*0.45,0.98,0);B(cart,0.4,0.18,0.6,M("#1f4f93",0.6),-0.45+b*0.45,0.48,0);}plate(cart,"OP 3062 · OS 2059 · entrega 12/12",{bg:"#fff",fg:"#111",fs:26},0,1.2,0.41,0,0.16);cart.position.set(p[0],0,p[1]);GP.add(cart);}
- else{var sk=skid(i===5?4:(i===6?6:i));sk.position.set(p[0],0,p[1]);GP.add(sk);}
+ else{var sk=skid(i===5?4:(i===6?6:i));sk.name="skid";sk.position.set(p[0],0,p[1]);GP.add(sk);}
  var bz=W(s.x,16);var bench=new T.Group();B(bench,2.1,0.05,0.8,mSteel,0,0.95,0);[[-1,-0.35],[1,-0.35],[-1,0.35],[1,0.35]].forEach(function(o){B(bench,0.05,0.93,0.05,mDark,o[0],0.47,o[1]);});B(bench,2.0,0.03,0.7,mDark,0,0.25,0);
  var pg=add(bench,new T.PlaneGeometry(2.0,1.0),new T.MeshStandardMaterial({map:tPeg,roughness:0.8}),0,1.75,0.4,Math.PI,false);B(bench,2.06,1.06,0.03,mDark,0,1.75,0.42);
  var it=plate(bench,"Instrução de trabalho · posto "+s.n,{bg:"#fff",fg:"#1F1F22",fs:24},0.6,1.15,-0.35,Math.PI,0.12);it.rotation.x=-0.5;
@@ -232,7 +234,10 @@ ST.forEach(function(s,i){var p=W(s.x,13);
 });
 person(GP,15.8,14.3,Math.PI*0.9);person(GP,20,14.4,Math.PI);person(GP,31.9,14.5,Math.PI*1.1);person(GP,4.2,14.1,Math.PI);
 /* TV Syntech */
-(function(){var p=W(23.4,10.75);CY(GP,0.04,0.04,2,mDark,p[0],1,p[1]);B(GP,1.55,0.9,0.06,mBlack,p[0],2.3,p[1]);add(GP,new T.PlaneGeometry(1.45,0.82),new T.MeshBasicMaterial({map:tTV}),p[0],2.3,p[1]+0.035,0,false);B(GP,0.6,0.04,0.4,mDark,p[0],0.02,p[1]);})();
+var TVS=null,mTV=new T.MeshBasicMaterial({map:tTV});
+(function(){var p=W(23.4,10.75);[-0.85,0.85].forEach(function(dx){CY(GP,0.035,0.035,2.9,mDark,p[0]+dx,1.45,p[1]);B(GP,0.5,0.04,0.45,mDark,p[0]+dx,0.02,p[1]);});
+ B(GP,2.06,1.2,0.07,mBlack,p[0],2.35,p[1]);TVS=add(GP,new T.PlaneGeometry(1.96,1.1),mTV,p[0],2.35,p[1]+0.04,0,false);TVS.name="painel_syntech";
+ GP.add(sprite("Painel da linha · Syntech · clique para abrir",{bg:"#F57F26",fg:"#fff",fs:30},p[0],3.15,p[1]+0.05,0.22));})();
 /* célula de quadros */
 [24.6,28.3,32.3,36.3].forEach(function(x,i){var q=W(x+1.3,1.5),g=new T.Group();B(g,2.6,0.05,0.9,M("#24508f",0.55,0.3),0,0.92,0);B(g,2.5,0.85,0.85,M("#2a5aa3",0.6,0.3),0,0.45,0);
  var pl=B(g,1.5,0.04,0.7,mOrg,0,1.18,0.05);pl.rotation.x=-0.35;for(var c=0;c<3;c++)B(g,1.3,0.05,0.07,M("#21c3b9",0.5),0,1.25-c*0.12+0.02,0.05-0.15+c*0.15).rotation.x=-0.35;
@@ -271,9 +276,9 @@ person(GP,29.6,2.5,0,true);person(GP,33.6,2.5,0,true);
  person(GH,10.8,13.3,Math.PI*0.6);person(GH,29.6,2.9,0.2);
  var tag=W(3.8,9.4);plate(GH,"OP 3062 · OS 2059 · previsão: ____",{bg:"#fff",fg:"#111",fs:26},tag[0]+0.3,1.15,tag[1]+0.9,0,0.15);})();
 /* ---------------- realismo extra ---------------- */
-(function(){var rf=add(GR,new T.PlaneGeometry(40.6,20.6),new T.MeshStandardMaterial({map:tCorr,color:0xb8bcc0,metalness:0.6,roughness:0.45,side:T.DoubleSide}),0,H+0.62,0,0,false);rf.rotation.x=Math.PI/2;rf.castShadow=false;
- for(var x=3.3;x<40;x+=6.66){var sl=add(GR,new T.PlaneGeometry(1.2,20.4),new T.MeshBasicMaterial({color:0xf2f7ff,side:T.DoubleSide}),W(x,10)[0],H+0.6,0,0,false);sl.rotation.x=Math.PI/2;}
- for(x=3;x<38;x+=6.66){var lw=add(GB,new T.PlaneGeometry(2.6,1.0),new T.MeshBasicMaterial({color:0xe9f1fa}),W(x,0)[0],6.65,W(0,0.005)[1],0,false);}
+(function(){var rf=add(GR,new T.PlaneGeometry(40.6,20.6),new T.MeshStandardMaterial({map:tCorr,color:0xb8bcc0,metalness:0.6,roughness:0.45,side:T.DoubleSide}),0,H+0.62,0,0,false);rf.rotation.x=Math.PI/2;rf.castShadow=false;rf.name="telhado";
+ for(var x=3.3;x<40;x+=6.66){var sl=add(GR,new T.PlaneGeometry(1.2,20.4),new T.MeshBasicMaterial({color:0xf2f7ff,side:T.DoubleSide}),W(x,10)[0],H+0.6,0,0,false);sl.rotation.x=Math.PI/2;sl.name="claraboia";}
+ for(x=3;x<38;x+=6.66){var lw=add(GB,new T.PlaneGeometry(2.6,1.0),new T.MeshBasicMaterial({color:0xe9f1fa}),W(x,0)[0],6.65,W(0,0.005)[1],0,false);lw.name="janela";}
  [[0,12,Math.PI/2,"epi","USO OBRIGATÓRIO|DE EPI"],[0,6.9,Math.PI/2,"ele","RISCO|ELÉTRICO"],[23.2,0,0,"epi","USO OBRIGATÓRIO|DE EPI"]].forEach(function(s){var q=W(s[0],s[1]),dx=Math.sin(s[2])*0.02,dz=Math.cos(s[2])*0.02;add(GB,new T.PlaneGeometry(0.5,0.66),new T.MeshStandardMaterial({map:sign(s[3],s[4]),roughness:0.6}),q[0]+dx,1.9,q[1]+dz,s[2],false);});
  var pc=W(15,15.2);add(GB,new T.PlaneGeometry(0.45,0.6),new T.MeshStandardMaterial({map:sign("warn","CARGA|SUSPENSA"),roughness:0.6}),pc[0],3.55,pc[1]+0.16,0,false);
  var dh=W(40.4,12.15);var hous=CY(GB,0.32,0.32,5.9,M("#9aa0a6",0.45,0.7),dh[0],4.95,dh[1]);hous.rotation.x=Math.PI/2;
@@ -293,7 +298,7 @@ var NORMAS=[
  {x:31,z:4,t:"Célula de quadros",n:["NBR IEC 61439","NR-10","NR-17"],req:"Conjuntos de manobra e comando de baixa tensão montados e verificados conforme a NBR IEC 61439; trabalho em bancada com boa postura.",lay:"Bancadas em U com placa inclinada, banquetas reguláveis, iluminação no posto e inspeção por checklist no B4.",v:[0.4,0.95,10]},
  {x:12,z:1.8,t:"Armazenagem",n:["NR-11"],req:"Materiais empilhados afastados no mínimo 0,50 m das estruturas laterais do prédio, sem obstruir portas, passagens e equipamentos de combate a incêndio.",lay:"Estantes de motores e bombas afastadas da parede, cargas nas prateleiras e nada no chão.",v:[0.25,1.05,8]},
  {x:39.4,z:15.5,t:"Rota de fuga e extintores",n:["NR-23","NBR 12693","NBR 13434"],req:"Saídas e equipamentos de combate a incêndio sinalizados e desobstruídos, conforme a legislação estadual e as instruções técnicas do Corpo de Bombeiros.",lay:"Extintores sinalizados na parede e no piso, rota de fuga até o portão sem obstáculos e placa de saída.",v:[-0.9,1.0,8]},
- {x:23.4,z:10.8,t:"Gestão visual",n:["ISO 9001","ISO 45001"],req:"Processos monitorados e medidos; registro de ocorrências e ações de saúde e segurança.",lay:"TV com o Syntech mostra a fila, a situação de cada ordem, o prazo e as ocorrências das máquinas.",v:[0.35,1.25,5]},
+ {x:21.9,z:10.9,t:"Painel da linha (Syntech)",n:["ISO 9001","ISO 45001"],req:"Processos monitorados e medidos; registro de ocorrências e ações de saúde e segurança.",lay:"TV de 85 polegadas com o Syntech ao vivo: cada colaborador vê as ordens atribuídas a ele, a etapa, o prazo e informa a situação. Clique na tela para abrir o painel.",v:[0.25,1.5,4.4,1.9]},
  {x:3.5,z:5.8,t:"Resíduos e 5S",n:["ISO 14001","5S"],req:"Resíduos identificados e segregados, com controle do descarte.",lay:"Sucata e descarte em área zebrada com caçambas identificadas, separados do estoque e da montagem.",v:[0.6,1.0,8]}
 ];
 var PROBS=[
@@ -335,7 +340,7 @@ function setOrbCam(){var sp=Math.sin(orb.ph);CAM.position.set(orb.tx+orb.r*sp*Ma
 function setWalkCam(){var w=W(walk.x,walk.z);CAM.position.set(w[0],1.65,w[1]);var d=new T.Vector3(Math.cos(walk.pitch)*Math.sin(walk.yaw),Math.sin(walk.pitch),Math.cos(walk.pitch)*Math.cos(walk.yaw));CAM.lookAt(CAM.position.clone().add(d));}
 function tweenTo(o,dur){var from={tx:orb.tx,ty:orb.ty,tz:orb.tz,th:orb.th,ph:orb.ph,r:orb.r},dth=o.th-from.th;while(dth>Math.PI)dth-=2*Math.PI;while(dth<-Math.PI)dth+=2*Math.PI;o.th=from.th+dth;tw={f:from,t:o,s:performance.now(),d:dur||1500};}
 function overview(){tweenTo({tx:0,ty:0.6,tz:0,th:0.62,ph:0.98,r:Math.max(36,44*Math.max(1,1.4*host.clientHeight/host.clientWidth))},1400);}
-function go(i){var L=list();step=(i+L.length)%L.length;var p=L[step],w=W(p.x,p.z);tweenTo({tx:w[0],ty:0.8,tz:w[1],th:p.v[0],ph:p.v[1],r:p.v[2]},1600);if(mode==="W")setMode("T");showInfo();}
+function go(i){var L=list();step=(i+L.length)%L.length;var p=L[step],w=W(p.x,p.z);tweenTo({tx:p.v[3]!=null?W(23.4,10.8)[0]:w[0],ty:p.v[3]||0.8,tz:p.v[3]!=null?W(23.4,10.8)[1]:w[1],th:p.v[0],ph:p.v[1],r:p.v[2]},1600);if(mode==="W")setMode("T");showInfo();}
 function showInfo(){var L=list(),el=$("info");el.style.display=mode==="W"?"none":"";
  if(step<0){el.innerHTML=scen==="D"?'<div class="k">Proposta · visita 3D</div><h2>Linha em sentido único, dentro das normas</h2><p>Linha A com 7 postos, do kit à expedição, e célula de quadros em U. Os pinos laranja mostram o que cada norma pede e como o layout atende.</p><span class="pill">'+NORMAS.length+' pontos de norma</span><span class="pill">NR-10 · 11 · 12 · 17 · 23 · 26</span><span class="pill">ISO 9001 · 14001 · 45001</span>'
   :'<div class="k">Hoje · a partir das fotos</div><h2>Galpão sem fluxo definido</h2><p>Os pinos vermelhos marcam o que aparece nas fotos dos ambientes. Use as setas ou clique em um pino.</p><span class="pill r">'+PROBS.length+' pontos observados</span>';}
@@ -369,8 +374,8 @@ R.domElement.addEventListener("contextmenu",function(e){e.preventDefault();});
 R.domElement.addEventListener("wheel",function(e){e.preventDefault();if(mode==="W"){walk.pitch=Math.max(-1.2,Math.min(1.2,walk.pitch-e.deltaY*0.001));return;}tw=null;orb.r=Math.min(70,Math.max(2.5,orb.r*(1+Math.sign(e.deltaY)*0.08)));},{passive:false});
 var ray=new T.Raycaster(),mv=new T.Vector2();
 function pick(e){var r=R.domElement.getBoundingClientRect();mv.x=((e.clientX-r.left)/r.width)*2-1;mv.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mv,CAM);
- var vis=PINS.filter(function(s){return s.parent.visible;});var h=ray.intersectObjects(vis,false);if(h.length){stopAuto();if(mode==="W")setMode("T");go(h[0].object.userData.i);}}
-R.domElement.addEventListener("mousemove",function(e){if(drag)return;var r=R.domElement.getBoundingClientRect();mv.x=((e.clientX-r.left)/r.width)*2-1;mv.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mv,CAM);var h=ray.intersectObjects(PINS.filter(function(s){return s.parent.visible;}),false);R.domElement.style.cursor=h.length?"pointer":(mode==="W"?"crosshair":"grab");});
+ var vis=PINS.filter(function(s){return s.parent.visible;});if(GP.visible&&TVS&&ray.intersectObject(TVS,false).length&&!ray.intersectObjects(vis,false).length){openPainel();return;}var h=ray.intersectObjects(vis,false);if(h.length){stopAuto();if(mode==="W")setMode("T");go(h[0].object.userData.i);}}
+R.domElement.addEventListener("mousemove",function(e){if(drag)return;var r=R.domElement.getBoundingClientRect();mv.x=((e.clientX-r.left)/r.width)*2-1;mv.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mv,CAM);var h=ray.intersectObjects(PINS.filter(function(s){return s.parent.visible;}),false);R.domElement.style.cursor=(h.length||(GP.visible&&TVS&&ray.intersectObject(TVS,false).length))?"pointer":(mode==="W"?"crosshair":"grab");});
 window.addEventListener("keydown",function(e){if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;var k=e.key.toLowerCase();
  if(mode==="W"&&["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0){walk.keys[k]=1;e.preventDefault();return;}
  if(mode!=="W"&&k==="arrowright"){stopAuto();go(step+1);}if(mode!=="W"&&k==="arrowleft"){stopAuto();go(step<0?list().length-1:step-1);}});
@@ -389,17 +394,26 @@ function loop(now){now=now||performance.now();var dt=Math.min(0.05,(now-last)/10
   else if(mode==="O"&&!drag)orb.th+=dt*0.03;
   if(auto&&!tw&&now-autoT>7000){autoT=now;go(step+1);}else if(auto&&tw)autoT=now;setOrbCam();}
  PINS.forEach(function(s){if(s.parent.visible)s.position.y=(s.userData.k==="n"?3.0:2.6)+Math.sin(now/600+s.userData.i)*0.06;});
- CAM.getWorldPosition(vtmp);GR.visible=vtmp.y<H+0.5;updPanels();R.render(SC,CAM);}
+ CAM.getWorldPosition(vtmp);GR.visible=vtmp.y<H+0.5;updPanels();R.render(SC,CAM);if(cssR&&!R.xr.isPresenting&&GP.visible)cssR.render(SC,CAM);if(cssR)cssR.domElement.style.display=GP.visible&&!R.xr.isPresenting?"":"none";}
 setScen("D");setMode("T");orb.r=70;orb.ph=0.7;setOrbCam();overview();
 $("load").style.display="none";R.setAnimationLoop(loop);
+/* ---------------- painel ao vivo do Syntech na TV ---------------- */
+var SYN="https://caiquegomesdev.github.io/syntech-supervisorio/",cssR=null,sameSite=location.hostname==="caiquegomesdev.github.io";
+if(sameSite&&T.CSS3DRenderer&&TVS){try{cssR=new T.CSS3DRenderer();cssR.setSize(host.clientWidth,host.clientHeight);var cd=cssR.domElement;cd.style.position="absolute";cd.style.inset="0";cd.style.pointerEvents="none";host.insertBefore(cd,R.domElement);
+ R.domElement.style.position="absolute";R.domElement.style.inset="0";
+ var fr=document.createElement("iframe");fr.src="index.html";fr.style.width="1600px";fr.style.height="898px";fr.style.border="0";fr.style.background="#fff";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");
+ var co=new T.CSS3DObject(fr);co.position.copy(TVS.getWorldPosition(new T.Vector3()));co.scale.setScalar(1.96/1600);SC.add(co);
+ TVS.material=new T.MeshBasicMaterial({color:0x000000,opacity:0,transparent:false,blending:T.NoBlending});window.addEventListener("resize",function(){cssR.setSize(host.clientWidth,host.clientHeight);});}catch(e){cssR=null;}}
+function openPainel(){var m=$("pnl");m.hidden=false;var f=$("pnlF");if(sameSite){if(!f.src)f.src="index.html";f.hidden=false;$("pnlMsg").hidden=true;}else{f.hidden=true;$("pnlMsg").hidden=false;}stopAuto();}
+$("pnlX").onclick=function(){$("pnl").hidden=true;};
 /* ---------------- WebXR ---------------- */
 var xrOK=false,snapCd=0;
 if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported("immersive-vr").then(function(s){xrOK=!!s;}).catch(function(){});}
 function xrMsg(t){var h=$("hint");h.textContent=t;h.style.display="block";clearTimeout(xrMsg.t);xrMsg.t=setTimeout(function(){h.style.display="none";},4200);}
 $("bVR").onclick=function(){if(!xrOK){xrMsg("Para entrar em VR, abra este link no navegador do óculos (Meta Quest). Aqui use o modo Andar.");return;}
  navigator.xr.requestSession("immersive-vr",{optionalFeatures:["local-floor","bounded-floor"]}).then(function(s){R.xr.setReferenceSpaceType("local-floor");R.xr.setSession(s);
-  setMode("W");var w=W(walk.x,walk.z);DOLLY.position.set(w[0],0,w[1]);DOLLY.rotation.y=walk.yaw+Math.PI;CAM.position.set(0,0,0);CAM.rotation.set(0,0,0);
-  s.addEventListener("end",function(){DOLLY.position.set(0,0,0);DOLLY.rotation.set(0,0,0);setMode("T");overview();});}).catch(function(e){xrMsg("O navegador não liberou o modo VR: "+e.message);});};
+  if(TVS)TVS.material=mTV;setMode("W");var w=W(walk.x,walk.z);DOLLY.position.set(w[0],0,w[1]);DOLLY.rotation.y=walk.yaw+Math.PI;CAM.position.set(0,0,0);CAM.rotation.set(0,0,0);
+  s.addEventListener("end",function(){if(cssR&&TVS)TVS.material=new T.MeshBasicMaterial({color:0x000000,opacity:0,transparent:false,blending:T.NoBlending});DOLLY.position.set(0,0,0);DOLLY.rotation.set(0,0,0);setMode("T");overview();});}).catch(function(e){xrMsg("O navegador não liberou o modo VR: "+e.message);});};
 var fw=new T.Vector3();
 function xrMove(dt){var ss=R.xr.getSession();if(!ss)return;snapCd=Math.max(0,snapCd-dt);
  ss.inputSources.forEach(function(src){var gp=src.gamepad;if(!gp||gp.axes.length<4)return;var ax=gp.axes[2],ay=gp.axes[3];
@@ -427,7 +441,7 @@ window.__vr={go:go,setMode:setMode,setScen:setScen,pano:pano,glb:exportGLB};
 <script>
 (function(){var lt=document.getElementById("lt");function ld(u){return new Promise(function(ok,ko){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=ko;document.body.appendChild(s);});}
  ld("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js").then(function(){lt.textContent="Preparando materiais e iluminação...";
-  return Promise.all([ld("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js").catch(function(){}),ld("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js").catch(function(){})]);})
+  return Promise.all([ld("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js").catch(function(){}),ld("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js").catch(function(){}),ld("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS3DRenderer.js").catch(function(){})]);})
  .then(function(){setTimeout(function(){try{window.__go();}catch(e){lt.textContent="Erro ao montar a cena: "+e.message;console.error(e);}},30);})
  .catch(function(){lt.textContent="Não foi possível carregar o motor 3D. Verifique a conexão e recarregue.";});})();
 </script>
