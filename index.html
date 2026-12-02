@@ -677,6 +677,20 @@ html.tv .ch-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .up-op{flex-direction:row!important;align-items:center;gap:10px!important;border:1px solid var(--ln);border-radius:10px;padding:11px 12px;cursor:pointer;color:var(--tx)!important;font-size:.95em!important;margin:0!important}
 .up-op input{position:absolute;opacity:0;pointer-events:none}.up-op:has(input:checked){border-color:var(--uc);background:color-mix(in srgb,var(--uc) 10%,var(--pn));box-shadow:0 0 0 1px var(--uc)}
 .lg textarea{border-radius:10px;border:1px solid var(--ln);background:var(--pn2);padding:10px 12px;font:inherit;color:var(--tx);resize:vertical;outline:none}.lg textarea:focus{border-color:var(--acc)}
+/* ===== integra&#231;&#245;es ===== */
+.ig{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--pn)}
+.ig.on{border-color:#f6c79e;background:#fffaf5}
+.ig-h{display:flex;align-items:center;gap:10px}.ig-h>div{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ig p{margin:6px 0 0;color:var(--mu);font-size:.86em;line-height:1.45}
+.ig-st{font-size:.72em;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--pn2);color:var(--mu)}.ig-st.ok{background:#dcfce7;color:#15803D}.ig-st.er{background:#fde2e6;color:#b0001a}
+.ig-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ig-f label{display:flex;flex-direction:column;gap:3px;font-size:.78em;color:var(--mu);font-weight:600}
+.ig-f label:first-child{grid-column:1/-1}
+.ig-f input{height:34px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);padding:0 10px;font:inherit;font-size:1.15em;color:var(--tx)}
+.ig-b{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.ig-e{color:#b0001a;font-size:.82em}.ig-t{color:var(--mu);font-size:.78em;margin-left:auto}
+.sw2{position:relative;width:40px;height:22px;flex:none;cursor:pointer}.sw2 input{opacity:0;position:absolute}
+.sw2 i{position:absolute;inset:0;border-radius:999px;background:#d6cfc5;transition:background .15s}.sw2 i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw2 input:checked+i{background:var(--acc)}.sw2 input:checked+i:after{transform:translateX(18px)}
+.ch-adm{font-size:.7em;font-weight:700;background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px}
 </style>
 </head>
 <body>
@@ -1166,12 +1180,12 @@ function focusHead(k,list){var s=C.statuses[k];if(!s)return "";var late=list.fil
 /* ---------- modo colaborador ---------- */
 function nm(s){return String(s||"").trim().toUpperCase();}
 function equipeList(){
- var base=(C.equipe&&C.equipe.length)?C.equipe:(S.demo?DEMO_GEST.map(function(n){return {nome:n,papel:"gestor"};}).concat(DEMO_COLAB.map(function(n){return {nome:n,papel:"colab"};})):[]);
- var L=base.map(function(p){return {nome:nm(p.nome),cod:p.cod||"",papel:p.papel==="gestor"?"gestor":"colab",usuario:p.usuario||"",senha:p.senha||""};}).filter(function(p){return p.nome;}),have={};L.forEach(function(p){have[p.nome]=1;});
+ var base=(C.equipe&&C.equipe.length)?C.equipe:(S.demo?DEMO_GEST.map(function(n,i){return {nome:n,papel:i===0?"admin":"gestor"};}).concat(DEMO_COLAB.map(function(n){return {nome:n,papel:"colab"};})):[]);
+ var L=base.map(function(p){return {nome:nm(p.nome),cod:p.cod||"",papel:(p.papel==="admin"||p.papel==="gestor")?p.papel:"colab",usuario:p.usuario||"",senha:p.senha||""};}).filter(function(p){return p.nome;}),have={};L.forEach(function(p){have[p.nome]=1;});
  S.rows.forEach(function(r){var n=nm(r._resp);if(n&&!have[n]){have[n]=1;L.push({papel:"colab",nome:n,cod:r.RESP&&/^\d+$/.test(String(r.RESP))&&nm(r.RESPNOME)===n?String(r.RESP):""});}});
  return L.sort(function(a,b){return a.nome>b.nome?1:-1;});
 }
-function equipeOpts(cur){cur=nm(cur);return '<option value="">\u2014 sem respons\u00e1vel \u2014</option>'+equipeList().filter(function(p){return p.papel!=="gestor";}).map(function(p){return '<option value="'+h(p.nome)+'"'+(p.nome===cur?" selected":"")+'>'+h(p.nome)+'</option>';}).join("");}
+function equipeOpts(cur){cur=nm(cur);return '<option value="">\u2014 sem respons\u00e1vel \u2014</option>'+equipeList().filter(function(p){return p.papel==="colab";}).map(function(p){return '<option value="'+h(p.nome)+'"'+(p.nome===cur?" selected":"")+'>'+h(p.nome)+'</option>';}).join("");}
 /* ---------- atribui\u00e7\u00e3o de respons\u00e1vel (gestor) ---------- */
 function snkSave(entity,pkField,pk,field,value){
  var body={serviceName:"DatasetSP.save",requestBody:{entityName:entity,standAlone:false,fields:[field],records:[{pk:{},values:{"0":value==null?"":String(value)}}]}};
@@ -1196,7 +1210,7 @@ function assign(ops,nome){
 }
 function collabs(){
  var M={};function get(n){n=nm(n);if(!n)return null;return M[n]||(M[n]={n:n,ops:[],os:[]});}
- var EQ={};equipeList().forEach(function(p){EQ[p.nome]=p;if(p.papel!=="gestor")get(p.nome);});
+ var EQ={};equipeList().forEach(function(p){EQ[p.nome]=p;if(p.papel==="colab")get(p.nome);});
  S.rows.forEach(function(r){
   if(!isFinal(r)&&r._resp){var g=get(r._resp);if(g)g.ops.push(r);}
   var o=osOf(r.NUOS);if(o&&!osFechada(o)&&(o.RESPNOME||o.RESP)){var g2=get(o.RESPNOME||o.RESP);if(g2)g2.os.push({r:r,o:o});}
@@ -1209,8 +1223,8 @@ function avc(n){var s=0;n=nm(n);for(var i=0;i<n.length;i++)s=(s*31+n.charCodeAt(
 function avHTML(n,cls){var c=avc(n);return '<span class="av'+(cls?" "+cls:"")+'" style="background:'+c[0]+';color:'+c[1]+'">'+h(ini(n))+'</span>';}
 function vColabHome(){
  var L=equipeList(),qq=norm(S.cmQ||"");if(qq)L=L.filter(function(g){return norm(g.nome).indexOf(qq)>=0;});
- var G=L.filter(function(p){return p.papel==="gestor";}),T=L.filter(function(p){return p.papel!=="gestor";});
- function tile(p){return '<button class="ch-t'+(p.papel==="gestor"?" gs":"")+'" data-who="'+h(p.nome)+'" data-pap="'+p.papel+'">'+avHTML(p.nome)+'<span class="ch-n">'+h(p.nome)+'</span></button>';}
+ var G=L.filter(function(p){return p.papel!=="colab";}),T=L.filter(function(p){return p.papel==="colab";});
+ function tile(p){return '<button class="ch-t'+(p.papel!=="colab"?" gs":"")+'" data-who="'+h(p.nome)+'" data-pap="'+p.papel+'">'+avHTML(p.nome)+'<span class="ch-n">'+h(p.nome)+'</span>'+(p.papel==="admin"?'<span class="ch-adm">Administrador</span>':'')+'</button>';}
  function sec(t,arr,cls){return arr.length?'<section class="ch-sec"><h2>'+t+'<span>'+arr.length+'</span></h2><div class="ch-g '+(cls||"")+'">'+arr.map(tile).join("")+'</div></section>':'';}
  return '<div class="ch-w"><div class="ch-bar"><div class="srch ch-s">'+ic("srch")+'<input id="cmQ" placeholder="Procurar pelo nome" value="'+h(S.cmQ||"")+'" autocomplete="off"></div></div>'+
   (L.length?sec("Gestores",G,"gs")+sec("Equipe",T,""):'<div class="empty"><h3>Nenhum nome encontrado</h3><p>Cadastre a equipe em Personalizar &gt; Equipe.</p></div>')+'</div>';
@@ -1292,7 +1306,7 @@ function checkLogin(p,usuario,senha){
 function loginModal(nome){
  var p=pessoa(nome),u=p.usuario||userOf(p.nome),semSenha=!p.senha&&!(S.demo&&!(C.equipe&&C.equipe.length));
  var ov=document.createElement("div");ov.className="lg-ov";
- ov.innerHTML='<form class="lg" autocomplete="off">'+avHTML(p.nome,"lg")+'<h3>'+h(p.nome)+'</h3><p>'+(p.papel==="gestor"?"Gestor":"Equipe")+'</p>'+
+ ov.innerHTML='<form class="lg" autocomplete="off">'+avHTML(p.nome,"lg")+'<h3>'+h(p.nome)+'</h3><p>'+(p.papel==="admin"?"Administrador":(p.papel==="gestor"?"Gestor":"Equipe"))+'</p>'+
   '<label>Usu\u00e1rio<input id="lgU" value="'+h(u)+'" autocapitalize="off"></label><label>Senha<input id="lgP" type="password" inputmode="numeric" placeholder="'+(semSenha?"sem senha cadastrada":"Digite sua senha")+'"></label>'+
   '<div class="lg-e" id="lgE"></div><div class="lg-b"><button type="button" class="ib" id="lgX">Cancelar</button><button type="submit" class="ib pri">Entrar</button></div>'+
   (S.demo&&!(C.equipe&&C.equipe.length)?'<div class="lg-d">Demonstra\u00e7\u00e3o: senha <b>'+DEMO_SENHA+'</b> para todos.</div>':'')+(semSenha?'<div class="lg-d">Sem senha cadastrada: pe\u00e7a ao gestor para definir em Personalizar &gt; Equipe.</div>':'')+'</form>';
@@ -1304,11 +1318,38 @@ function loginModal(nome){
  f.onsubmit=function(e){e.preventDefault();checkLogin(p,$("lgU").value,$("lgP").value).then(function(ok){
   if(!ok){tent++;$("lgE").textContent="Usu\u00e1rio ou senha incorretos"+(tent>=3?". Aguarde alguns segundos.":".");$("lgP").value="";if(tent>=3){f.querySelector(".pri").disabled=true;setTimeout(function(){f.querySelector(".pri").disabled=false;tent=0;},10000);}return;}
   fechar();S.cmQ="";
-  if(p.papel==="gestor"){S.gestor=p.nome;setCm(false,null);toast("Ol\u00e1, "+p.nome.split(" ")[0].charAt(0)+p.nome.split(" ")[0].slice(1).toLowerCase()+". Vis\u00e3o do gestor.");}
+  if(p.papel!=="colab"){S.gestor=p.nome;S.admin=p.papel==="admin";setCm(false,null);toast("Ol\u00e1, "+p.nome.split(" ")[0].charAt(0)+p.nome.split(" ")[0].slice(1).toLowerCase()+". Vis\u00e3o do gestor.");}
   else{S.gestor=null;setCm(true,p.nome);}
  });};
 }
-function podeConfigurar(){return !!S.gestor||!equipeList().some(function(p){return p.papel==="gestor";});}
+/* ---------- integra\u00e7\u00f5es (somente administrador) ---------- */
+var INTEG=[
+ {id:"snk_int",nome:"Sankhya \u00b7 componente interno",desc:"O supervis\u00f3rio roda dentro do Sankhya como dashboard e consulta o banco com a sess\u00e3o de quem est\u00e1 logado. N\u00e3o precisa de credencial.",campos:[],teste:"snk"},
+ {id:"snk_api",nome:"Sankhya \u00b7 API Gateway",desc:"Para usar o supervis\u00f3rio fora do Sankhya (site, TV, celular). Exige um servidor intermedi\u00e1rio para guardar as credenciais e evitar bloqueio do navegador.",campos:[["url","Endere\u00e7o do servidor intermedi\u00e1rio","https://api.suaempresa.com.br/sankhya"],["cliente","Client ID",""],["segredo","Client Secret","",1],["token","X-Token / App Key","",1],["empresa","C\u00f3digo da empresa padr\u00e3o","1"]],teste:"http"},
+ {id:"produttivo",nome:"Produttivo",desc:"Cruza as atividades do Produttivo com as Ordens de Servi\u00e7o pelo n\u00famero no t\u00edtulo da atividade.",campos:[["url","Endere\u00e7o da API","https://app.produttivo.com.br/api"],["token","Token de acesso","",1],["padrao","Padr\u00e3o do n\u00famero no t\u00edtulo","(\\d{7})"]],teste:"http"},
+ {id:"webhook",nome:"Webhook de avisos",desc:"Envia um aviso (Teams, Slack, WhatsApp via provedor, n8n) quando uma Ordem fica cr\u00edtica ou algu\u00e9m informa \u201cCom problema\u201d.",campos:[["url","URL do webhook",""],["eventos","Eventos","critica,problema"]],teste:"post"},
+ {id:"rest",nome:"API REST gen\u00e9rica",desc:"Outro sistema (MES, ERP, planilha publicada) que devolve Ordens em JSON.",campos:[["url","URL de consulta",""],["auth","Cabe\u00e7alho Authorization","",1],["mapa","Mapeamento JSON (campo \u2192 coluna)","numero:OP,status:STATUS,data:DATA"]],teste:"http"}];
+function integCfg(id){C.integ=C.integ||{};return C.integ[id]=C.integ[id]||{on:false,v:{},st:"",stT:0};}
+function integHTML(){
+ return '<div class="hint">Somente <b>administradores</b> veem esta aba. Credenciais ficam salvas neste navegador; em produ\u00e7\u00e3o, guarde-as no servidor intermedi\u00e1rio e informe aqui s\u00f3 o endere\u00e7o dele.</div>'+
+  INTEG.map(function(g){var c=integCfg(g.id),st=c.st;
+   return '<div class="ig'+(c.on?" on":"")+'"><div class="ig-h"><div><b>'+g.nome+'</b><span class="ig-st '+(st==="ok"?"ok":(st?"er":""))+'">'+(st==="ok"?"Conectado":(st?"Falhou":(c.on?"N\u00e3o testado":"Desligado")))+'</span></div><label class="sw2"><input type="checkbox" data-igon="'+g.id+'"'+(c.on?" checked":"")+'><i></i></label></div>'+
+    '<p>'+g.desc+'</p>'+(c.on?'<div class="ig-f">'+g.campos.map(function(f){var v=c.v[f[0]]||"";return '<label>'+f[1]+'<input data-igf="'+g.id+'.'+f[0]+'" type="'+(f[3]?"password":"text")+'" value="'+h(v)+'" placeholder="'+h(f[2])+'" autocomplete="off"></label>';}).join("")+'</div>'+
+    '<div class="ig-b"><button class="ib pri" data-igt="'+g.id+'">Testar conex\u00e3o</button>'+(st&&st!=="ok"?'<span class="ig-e">'+h(st)+'</span>':'')+(c.stT?'<span class="ig-t">\u00daltimo teste: '+new Date(c.stT).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</span>':'')+'</div>':'')+'</div>';}).join("");
+}
+function integTest(id){
+ var g=INTEG.filter(function(x){return x.id===id;})[0],c=integCfg(id),v=c.v;
+ function fim(st){c.st=st;c.stT=Date.now();saveCfg();renderCfg();toast(st==="ok"?g.nome+": conectado":g.nome+": falhou");}
+ if(g.teste==="snk"){if(!HAS_SNK){fim("S\u00f3 funciona com o painel aberto dentro do Sankhya.");return;}q("SELECT 1 OK FROM DUAL").then(function(){fim("ok");}).catch(function(e){fim(e.message);});return;}
+ if(!v.url||!/^https:\/\//.test(v.url)){fim("Informe um endere\u00e7o come\u00e7ando com https://");return;}
+ var hd={};if(v.token)hd["X-Token"]=v.token;if(v.auth)hd["Authorization"]=v.auth;if(id==="produttivo"&&v.token)hd["Authorization"]="Bearer "+v.token;
+ var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort();},10000);
+ fetch(v.url,{method:g.teste==="post"?"POST":"GET",headers:g.teste==="post"?{"Content-Type":"application/json"}:hd,body:g.teste==="post"?JSON.stringify({origem:"Syntech",evento:"teste",quando:new Date().toISOString()}):undefined,signal:ctl?ctl.signal:undefined})
+  .then(function(rs){clearTimeout(to);fim(rs.ok?"ok":"Resposta "+rs.status+" "+rs.statusText);})
+  .catch(function(e){clearTimeout(to);fim(e.name==="AbortError"?"Sem resposta em 10 s":"Bloqueado ou inacess\u00edvel (rede/CORS). Use um servidor intermedi\u00e1rio.");});
+}
+function podeConfigurar(){return !!S.gestor||!equipeList().some(function(p){return p.papel!=="colab";});}
+function ehAdmin(){return !!S.admin||!equipeList().some(function(p){return p.papel==="admin";});}
 function setCm(on,who){S.cm=on;S.cmWho=who||null;closeDr();render();kiosk();}
 function kiosk(){clearTimeout(S.kT);var lim=S.gestor?Math.max(C.kioskSec,600):C.kioskSec;if(((S.cm&&S.cmWho)||S.gestor)&&lim>0)S.kT=setTimeout(function(){S.gestor=null;setCm(true,null);toast("Sess\u00e3o encerrada por inatividade");},lim*1000);}
 ["click","keydown","touchstart","mousemove"].forEach(function(ev){document.addEventListener(ev,function(){if((S.cm&&S.cmWho)||S.gestor)kiosk();},{passive:true});});
@@ -1563,13 +1604,13 @@ function tempoMedio(rows){
 function closeDr(){$("dr").classList.remove("on");$("cfgP").classList.remove("on");$("ov").classList.remove("on");}
 
 /* ---------- personaliza\u00e7\u00e3o ---------- */
-var TABS=[["aparencia","Apar\u00eancia"],["status","Etapas"],["cartoes","Cart\u00f5es & KPIs"],["grade","Grade"],["alertas","Alertas & TV"],["equipe","Equipe"],["dados","Fonte de dados"],["backup","Backup"]];
+var TABS=[["aparencia","Apar\u00eancia"],["status","Etapas"],["cartoes","Cart\u00f5es & KPIs"],["grade","Grade"],["alertas","Alertas & TV"],["equipe","Equipe",1],["integ","Integra\u00e7\u00f5es",1],["dados","Fonte de dados",1],["backup","Backup"]];
 function openCfg(tab){if(tab)S.cfgTab=tab;$("ov").classList.add("on");$("cfgP").classList.add("on");renderCfg();}
 function row(l,inner){return '<div class="row"><label>'+l+'</label>'+inner+'</div>';}
 function seg(id,opts,val){return '<div class="seg" data-seg="'+id+'">'+opts.map(function(o){return '<button data-val="'+o[0]+'" class="'+(String(val)===String(o[0])?"on":"")+'">'+o[1]+'</button>';}).join("")+'</div>';}
 function chk(path,lbl,val){return '<label class="tg"><input type="checkbox" data-chk="'+path+'"'+(val?" checked":"")+'> '+lbl+'</label>';}
 function renderCfg(){
- var p=$("cfgP"),t=S.cfgTab,b="";
+ var p=$("cfgP"),t=S.cfgTab,b="";if(!ehAdmin()&&(t==="equipe"||t==="integ"||t==="dados")){t=S.cfgTab="aparencia";}
  if(t==="aparencia"){
   b=row("T\u00edtulo",'<input type="text" data-in="title" value="'+h(C.title)+'">')+row("Subt\u00edtulo",'<input type="text" data-in="subtitle" value="'+h(C.subtitle)+'">')+
    row("Logo",'<input type="file" accept="image/*" id="cLogo" style="flex:1">'+(C.logo?'<button class="ib" id="cLogoX">Remover</button>':""))+
@@ -1613,19 +1654,21 @@ function renderCfg(){
  }else if(t==="equipe"){
   var eq=C.equipe||[];
   b='<div class="hint">Cadastre quem recebe Ordens de Produ\u00e7\u00e3o e Ordem de Servi\u00e7o. Eles aparecem na tela inicial (mesmo sem tarefas) e na lista de atribui\u00e7\u00e3o do gestor. O c\u00f3digo de usu\u00e1rio do Sankhya \u00e9 usado quando o campo respons\u00e1vel guarda c\u00f3digo.</div>'+
-   '<div class="sl" id="eqL">'+eq.map(function(p,i){return '<div class="si"><input type="text" data-eqn="'+i+'" value="'+h(p.nome)+'" placeholder="Nome"><input type="text" data-eqc="'+i+'" value="'+h(p.cod||"")+'" placeholder="C\u00f3digo usu\u00e1rio" style="flex:0 0 110px"><input type="text" data-equ="'+i+'" value="'+h(p.usuario||userOf(p.nome||""))+'" placeholder="usu\u00e1rio" style="flex:0 0 120px"><button class="ib" data-eqs="'+i+'" title="Definir senha">'+(p.senha?"Trocar senha":"Definir senha")+'</button><select data-eqp="'+i+'" style="height:28px;border-radius:6px;border:1px solid var(--ln);background:var(--pn)"><option value="colab"'+(p.papel!=="gestor"?" selected":"")+'>Colaborador</option><option value="gestor"'+(p.papel==="gestor"?" selected":"")+'>Gestor</option></select><button class="ib" data-eqx="'+i+'" title="Remover">'+ic("x")+'</button></div>';}).join("")+'</div>'+
+   '<div class="sl" id="eqL">'+eq.map(function(p,i){return '<div class="si"><input type="text" data-eqn="'+i+'" value="'+h(p.nome)+'" placeholder="Nome"><input type="text" data-eqc="'+i+'" value="'+h(p.cod||"")+'" placeholder="C\u00f3digo usu\u00e1rio" style="flex:0 0 110px"><input type="text" data-equ="'+i+'" value="'+h(p.usuario||userOf(p.nome||""))+'" placeholder="usu\u00e1rio" style="flex:0 0 120px"><button class="ib" data-eqs="'+i+'" title="Definir senha">'+(p.senha?"Trocar senha":"Definir senha")+'</button><select data-eqp="'+i+'" style="height:28px;border-radius:6px;border:1px solid var(--ln);background:var(--pn)"><option value="colab"'+(p.papel!=="gestor"?" selected":"")+'>Colaborador</option><option value="gestor"'+(p.papel==="gestor"?" selected":"")+'>Gestor</option><option value="admin"'+(p.papel==="admin"?" selected":"")+'>Administrador</option></select><button class="ib" data-eqx="'+i+'" title="Remover">'+ic("x")+'</button></div>';}).join("")+'</div>'+
    '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="ib" id="eqAdd">+ Adicionar pessoa</button><button class="ib" id="eqImp">Importar nomes dos dados</button></div>'+
    '<div class="sec">Gravar atribui\u00e7\u00e3o no Sankhya</div>'+
    '<div class="hint">Desligado: o gestor s\u00f3 visualiza. Ligado: o bot\u00e3o Atribuir grava o campo <b>Respons\u00e1vel atual</b> da Ordem de Produ\u00e7\u00e3o pelo servi\u00e7o DatasetSP.save do Sankhya, com a sess\u00e3o de quem est\u00e1 logado (respeita as permiss\u00f5es dele). <b>Valide antes em poucas Ordens de Produ\u00e7\u00e3o</b>: altera dados reais.</div>'+
    '<div class="row"><label></label>'+chk("wr.on","Permitir gravar respons\u00e1vel no Sankhya",C.wr.on)+'</div>'+
    row("Entidade (inst\u00e2ncia)",'<input type="text" data-wr="entity" value="'+h(C.wr.entity)+'" placeholder="nome da inst\u00e2ncia da tela"><button class="ib" id="wrFind">Detectar</button>')+
    row("O campo guarda",seg("wrtipo",[["cod","C\u00f3digo do usu\u00e1rio"],["nome","Nome (texto)"]],C.wr.tipo));
+ }else if(t==="integ"){
+  b=integHTML();
  }else if(t==="backup"){
   b='<div class="hint">A personaliza\u00e7\u00e3o fica salva neste navegador. Exporte para levar a outro computador/usu\u00e1rio ou para a TV da linha.</div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ib" id="cExp">'+ic("dl")+'Exportar configura\u00e7\u00e3o</button><label class="ib">Importar<input type="file" id="cImp" accept=".json" style="display:none"></label><button class="ib" id="cRst" style="color:#ef4444">Restaurar padr\u00e3o</button></div>'+
    '<div class="hint" style="margin-top:16px">Syntech v'+VERSION+' \u00b7 '+(C.wr.on?"grava\u00e7\u00e3o de respons\u00e1vel ligada":"somente leitura (n\u00e3o grava no banco)")+' \u00b7 '+(HAS_SNK?"conectado ao Sankhya":"modo demonstra\u00e7\u00e3o")+'</div>';
  }
- p.innerHTML='<div class="dh"><h2>'+ic("cfg")+' Personalizar</h2><div class="sp"></div><button class="ib" id="cClose">'+ic("x")+'</button></div><div class="tabs">'+TABS.map(function(x){return '<button data-tab="'+x[0]+'" class="'+(t===x[0]?"on":"")+'">'+x[1]+'</button>';}).join("")+'</div><div class="db">'+b+'</div>'+
+ p.innerHTML='<div class="dh"><h2>'+ic("cfg")+' Personalizar</h2><div class="sp"></div><button class="ib" id="cClose">'+ic("x")+'</button></div><div class="tabs">'+TABS.filter(function(x){return !x[2]||ehAdmin();}).map(function(x){return '<button data-tab="'+x[0]+'" class="'+(t===x[0]?"on":"")+'">'+x[1]+'</button>';}).join("")+'</div><div class="db">'+b+'</div>'+
   '<div class="df">'+(t==="dados"?'<button class="ib pri" id="mSave">Salvar mapeamento e carregar</button>':'<button class="ib pri" id="cOk">Concluir</button>')+'</div>';
  bindCfg();
 }
@@ -1700,6 +1743,10 @@ function bindCfg(){
  if($("cExp"))$("cExp").onclick=function(){download("smartline-config.json",JSON.stringify(C,null,1),"application/json");};
  if($("cImp"))$("cImp").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);localStorage.setItem(LS,JSON.stringify(o));C=loadCfg();render();renderCfg();schedule();toast("Configura\u00e7\u00e3o importada");}catch(e){toast("Arquivo inv\u00e1lido");}};rd.readAsText(f);};
  if($("cRst"))$("cRst").onclick=function(){var keep=C.map,res=C.resourceId;C=clone(DEF);C.map=keep;C.resourceId=res;syncStatuses();saveCfg();render();renderCfg();schedule();toast("Apar\u00eancia restaurada (mapeamento mantido)");};
+ /* integra\u00e7\u00f5es */
+ [].forEach.call(p.querySelectorAll("[data-igon]"),function(e){e.onchange=function(){var c=integCfg(e.getAttribute("data-igon"));c.on=e.checked;c.st="";saveCfg();renderCfg();};});
+ [].forEach.call(p.querySelectorAll("[data-igf]"),function(e){e.onchange=function(){var a=e.getAttribute("data-igf").split(".");var c=integCfg(a[0]);c.v[a[1]]=e.value.trim();c.st="";saveCfg();};});
+ [].forEach.call(p.querySelectorAll("[data-igt]"),function(e){e.onclick=function(){e.disabled=true;e.textContent="Testando...";integTest(e.getAttribute("data-igt"));};});
  /* equipe */
  [].forEach.call(p.querySelectorAll("[data-eqn]"),function(e){e.onchange=function(){C.equipe[+e.getAttribute("data-eqn")].nome=nm(e.value);saveCfg();render();};});
  [].forEach.call(p.querySelectorAll("[data-equ]"),function(e){e.onchange=function(){var q=C.equipe[+e.getAttribute("data-equ")];q.usuario=e.value.trim().toLowerCase();q.senha="";saveCfg();renderCfg();toast("Usu\u00e1rio alterado: defina a senha novamente");};});
@@ -1751,7 +1798,7 @@ document.addEventListener("click",function(e){
  if((x=t.closest("[data-more]"))){var c=x.getAttribute("data-more");S["lim_"+c]=(S["lim_"+c]||C.kanbanLimit)+C.kanbanLimit;render();return;}
  if((x=t.closest(".ch[data-col]"))){var cc=x.getAttribute("data-col");S.colMin[cc]=!S.colMin[cc];render();return;}
  if((x=t.closest("th[data-sort]"))){var sk=x.getAttribute("data-sort");S.sort=S.sort[0]===sk?[sk,-S.sort[1]]:[sk,1];render();return;}
- if(t.closest("#bCm")){S.gestor=null;setCm(true,null);return;}
+ if(t.closest("#bCm")){S.gestor=null;S.admin=false;setCm(true,null);return;}
  if((x=t.closest(".ch-t[data-who]"))){loginModal(x.getAttribute("data-who"));return;}
  if(t.closest("#cmBack")){S.cuTab="tudo";S.gestor=null;setCm(true,null);return;}
  if((x=t.closest("[data-cut]"))){S.cuTab=x.getAttribute("data-cut");render();return;}

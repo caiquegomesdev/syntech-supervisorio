@@ -8,12 +8,14 @@ Supervisório para acompanhar as Ordens de Produção (Montagem de Quadros/Kits)
 
 A tela inicial mostra os 24 usuários fictícios (5 gestores e 19 da equipe). Toque no nome e entre com o usuário sugerido e a senha **1234**.
 
+- **Administrador** (André Machado na demo) acessa também Equipe, Integrações e Fonte de dados.
 - **Gestores** abrem a visão completa e podem personalizar.
 - **Equipe** vê apenas as OPs e OS atribuídas a si.
 
 ## O que tem
 
 - **Informar situação**: colaboradores e gestores registram como está cada Ordem de Produção ou de Serviço (em andamento, parado por falta de material, aguardando cliente, com problema, pronto para entrega), com observação. O gestor vê a última situação na visão Andamento e o histórico no detalhe. Na demo isso fica salvo no navegador.
+- **Integrações** (somente administrador): Sankhya como componente interno ou via API Gateway, Produttivo, webhook de avisos e API REST genérica, com teste de conexão.
 - **Textos por extenso**: Ordem de Produção, Ordem de Serviço, nota fiscal de matéria-prima e de produto acabado, sem siglas.
 
 - **Tela inicial com login**: cada pessoa toca no próprio nome, informa usuário e senha e vê só as OPs e OS atribuídas a ela, separadas em Atrasadas, Para hoje e Próximas.
