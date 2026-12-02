@@ -3,7 +3,7 @@
 <head>
 <meta charset="ISO-8859-1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syntech - Supervis&#243;rio de OPs</title>
+<title>Syntech - Gest&#227;o de produ&#231;&#227;o, servi&#231;os e seguran&#231;a</title>
 <style>
 :root{--acc:#F57F26;--acc2:#F57F2622;--y:#FFF200;--rd:#DD0021;--r:12px;--fs:1}
 html[data-theme=dark]{--bg:#0c0d10;--bg2:#111317;--pn:#17191e;--pn2:#1e2128;--ln:#2a2e37;--tx:#e6edf6;--mu:#8c9ab0;--sh:0 8px 30px #0008}
@@ -738,14 +738,14 @@ html.tv .ch-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
  <div class="sp-in">
   <svg class="sp-m" viewBox="4 4 40 40"><rect class="sp-bg" x="4" y="4" width="40" height="40" rx="10" fill="#1F1F22"/><path class="sp-s" d="M33 14 H21 a5 5 0 0 0 0 10 h6 a5 5 0 0 1 0 10 H15" fill="none" stroke="#F57F26" stroke-width="3.6" stroke-linecap="round"/><circle class="sp-d1" cx="33" cy="14" r="3" fill="#FFF200"/><circle class="sp-d2" cx="15" cy="34" r="3" fill="#FFF200"/></svg>
   <div class="sp-w"><b>Syn</b><i>tech</i></div>
-  <div class="sp-sub">Supervis&#243;rio de OPs</div>
+  <div class="sp-sub">Gest&#227;o de produ&#231;&#227;o, servi&#231;os e seguran&#231;a</div>
   <div class="sp-ln"><i></i></div>
  </div>
 </div>
 <div class="load" id="load"></div>
 <div class="app">
  <header class="top">
-  <div class="syn" id="syn" title="Syntech - Supervis&#243;rio de OPs"></div>
+  <div class="syn" id="syn" title="Syntech - Gest&#227;o de produ&#231;&#227;o, servi&#231;os e seguran&#231;a"></div>
   <nav class="views" id="views"></nav>
   <div class="tbf" id="tbf"></div>
   <div class="sp"></div>
@@ -770,7 +770,7 @@ html.tv .ch-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 (function(){
 "use strict";
 /* =====================================================================
-   SmartLine - Supervis\u00f3rio de OPs (Montagem de Quadros/Kits) - Sankhya
+   SmartLine - Syntech: gest\u00e3o de produ\u00e7\u00e3o, servi\u00e7os e seguran\u00e7a - Sankhya
    Somente leitura: nenhuma instru\u00e7\u00e3o de escrita no banco.
    Configura\u00e7\u00e3o salva em localStorage (chave LS) por navegador.
    ===================================================================== */
@@ -874,8 +874,7 @@ function guessColor(lbl,i){var n=norm(lbl);
 function isFinalGuess(lbl){return /conclu|finaliz|encerr|cancel|entreg|fatur/.test(norm(lbl));}
 
 var DEF={
- title:"Syntech", subtitle:'Supervis\u00f3rio de Ordens de Produ\u00e7\u00e3o \u00b7 Montagem de Quadros/Kits',
- logo:"", theme:"light", accent:"#F57F26", dens:"normal", fs:1, colW:300,
+ title:"Syntech", subtitle:"Gest\u00e3o de produ\u00e7\u00e3o, servi\u00e7os e seguran\u00e7a", theme:"light", accent:"#F57F26", dens:"normal", fs:1, colW:300,
  view:"andamento", period:"365", dIni:"", dFim:"",
  warnDays:15, critDays:45, refreshSec:120, tvRotate:0, cycleSec:15, fit:true, cycleFinals:false, tvCycle:true, tvColab:true, equipe:[], wr:{on:false,entity:"",tipo:"cod"}, inicio:"colab", kioskSec:90, prazoPadrao:30,
  kanbanLimit:60, hideFinalDays:30,
@@ -1494,8 +1493,8 @@ function loginModal(nome){
 }
 /* ---------- integra\u00e7\u00f5es (somente administrador) ---------- */
 var INTEG=[
- {id:"snk_int",nome:"Sankhya \u00b7 componente interno",desc:"O supervis\u00f3rio roda dentro do Sankhya como dashboard e consulta o banco com a sess\u00e3o de quem est\u00e1 logado. N\u00e3o precisa de credencial.",campos:[],teste:"snk"},
- {id:"snk_api",nome:"Sankhya \u00b7 API Gateway",desc:"Para usar o supervis\u00f3rio fora do Sankhya (site, TV, celular). Exige um servidor intermedi\u00e1rio para guardar as credenciais e evitar bloqueio do navegador.",campos:[["url","Endere\u00e7o do servidor intermedi\u00e1rio","https://api.suaempresa.com.br/sankhya"],["cliente","Client ID",""],["segredo","Client Secret","",1],["token","X-Token / App Key","",1],["empresa","C\u00f3digo da empresa padr\u00e3o","1"]],teste:"http"},
+ {id:"snk_int",nome:"Sankhya \u00b7 componente interno",desc:"O Syntech roda dentro do Sankhya como dashboard e consulta o banco com a sess\u00e3o de quem est\u00e1 logado. N\u00e3o precisa de credencial.",campos:[],teste:"snk"},
+ {id:"snk_api",nome:"Sankhya \u00b7 API Gateway",desc:"Para usar o Syntech fora do Sankhya (site, TV, celular). Exige um servidor intermedi\u00e1rio para guardar as credenciais e evitar bloqueio do navegador.",campos:[["url","Endere\u00e7o do servidor intermedi\u00e1rio","https://api.suaempresa.com.br/sankhya"],["cliente","Client ID",""],["segredo","Client Secret","",1],["token","X-Token / App Key","",1],["empresa","C\u00f3digo da empresa padr\u00e3o","1"]],teste:"http"},
  {id:"produttivo",nome:"Produttivo",desc:"Cruza as atividades do Produttivo com as Ordens de Servi\u00e7o pelo n\u00famero no t\u00edtulo da atividade.",campos:[["url","Endere\u00e7o da API","https://app.produttivo.com.br/api"],["token","Token de acesso","",1],["padrao","Padr\u00e3o do n\u00famero no t\u00edtulo","(\\d{7})"]],teste:"http"},
  {id:"webhook",nome:"Webhook de avisos",desc:"Envia um aviso (Teams, Slack, WhatsApp via provedor, n8n) quando uma Ordem fica cr\u00edtica ou algu\u00e9m informa \u201cCom problema\u201d.",campos:[["url","URL do webhook",""],["eventos","Eventos","critica,problema"]],teste:"post"},
  {id:"rest",nome:"API REST gen\u00e9rica",desc:"Outro sistema (MES, ERP, planilha publicada) que devolve Ordens em JSON.",campos:[["url","URL de consulta",""],["auth","Cabe\u00e7alho Authorization","",1],["mapa","Mapeamento JSON (campo \u2192 coluna)","numero:OP,status:STATUS,data:DATA"]],teste:"http"}];
@@ -1864,8 +1863,8 @@ function mapHTML(){
  }
  return '<div class="hint">1) Procure a tabela (ex.: <b>MONTAGEM</b>, <b>QUADRO</b>, <b>KIT</b>) \u2192 2) clique nela \u2192 os campos s\u00e3o mapeados pela descri\u00e7\u00e3o do dicion\u00e1rio \u2192 3) confira e salve. Campos com * s\u00e3o obrigat\u00f3rios.</div>'+
   blk("cab",CAB_KEYS,MP.cabFields)+blk("ite",ITE_KEYS,MP.iteFields)+blk("os",OS_KEYS,MP.osFields)+
-  '<div class="hint">Ordem de servi\u00e7o: informe a tabela onde ficam as Ordens de Servi\u00e7o (a mesma numera\u00e7\u00e3o do campo N\u00famero da Ordem de Servi\u00e7o da Ordem de Produ\u00e7\u00e3o). Com ela o supervis\u00f3rio mostra situa\u00e7\u00e3o, abertura, previs\u00e3o e fechamento de cada Ordem de Servi\u00e7o.</div>'+
-  '<div class="sec">Abrir tela a partir do supervis\u00f3rio (opcional)</div>'+row("resourceID da tela",'<input type="text" data-in="resourceId" value="'+h(C.resourceId)+'" placeholder="ID do recurso da tela Montagem Quadros/Kits">')+
+  '<div class="hint">Ordem de servi\u00e7o: informe a tabela onde ficam as Ordens de Servi\u00e7o (a mesma numera\u00e7\u00e3o do campo N\u00famero da Ordem de Servi\u00e7o da Ordem de Produ\u00e7\u00e3o). Com ela o Syntech mostra situa\u00e7\u00e3o, abertura, previs\u00e3o e fechamento de cada Ordem de Servi\u00e7o.</div>'+
+  '<div class="sec">Abrir tela a partir do Syntech (opcional)</div>'+row("resourceID da tela",'<input type="text" data-in="resourceId" value="'+h(C.resourceId)+'" placeholder="ID do recurso da tela Montagem Quadros/Kits">')+
   '<div class="hint">O resourceID \u00e9 usado no bot\u00e3o "Abrir no Sankhya" (openApp) com a chave = campo N\u00famero Ordem de Produ\u00e7\u00e3o. Deixe vazio para ocultar o bot\u00e3o.</div>';
 }
 function findTables(w,txt){

@@ -1,6 +1,6 @@
-# Syntech · Supervisório de OPs
+# Syntech · Gestão de produção, serviços e segurança
 
-Supervisório para acompanhar as Ordens de Produção (Montagem de Quadros/Kits) e as Ordens de Serviço no Sankhya ERP.
+Plataforma da TW Automação para acompanhar Ordens de Produção e de Serviço (montagem de quadros, manutenção e outros serviços), máquinas e segurança (NR-12), equipe e adequação de layout às normas, integrada ao Sankhya ERP.
 
 **Demo online:** abra o `index.html` publicado no GitHub Pages. Todos os dados da demo são fictícios.
 
