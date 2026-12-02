@@ -14,6 +14,11 @@ A tela inicial mostra 25 usuários: o administrador Caíque Gomes, os gestores J
 
 ## O que tem
 
+- **Máquinas (NR-12)**: cada ordem mostra as máquinas vinculadas por tag. O operador toca na tag e informa se a máquina está sem condições de uso, marcando os itens de segurança encontrados. A gestão vê o alerta, o histórico e libera a máquina depois do reparo.
+- **Relatório Excel** (.xlsx) com ocorrências de máquinas, situação das máquinas, situação das ordens e peças por ordem, para documentação.
+- **Registrar ordens**: gestores registram Ordens de Produção e de Serviço de montagem de quadros, manutenção corretiva/preventiva, instalação e outros serviços, com responsável, prazo, máquinas e peças pelo código do catálogo.
+- **Catálogo de peças**: códigos usados na compra e no reparo, importados colando de uma planilha.
+
 - **Informar situação**: colaboradores e gestores registram como está cada Ordem de Produção ou de Serviço (em andamento, parado por falta de material, aguardando cliente, com problema, pronto para entrega), com observação. O gestor vê a última situação na visão Andamento e o histórico no detalhe. Na demo isso fica salvo no navegador.
 - **Integrações** (somente administrador): Sankhya como componente interno ou via API Gateway, Produttivo, webhook de avisos e API REST genérica, com teste de conexão.
 - **Textos por extenso**: Ordem de Produção, Ordem de Serviço, nota fiscal de matéria-prima e de produto acabado, sem siglas.
@@ -30,10 +35,15 @@ A tela inicial mostra 25 usuários: o administrador Caíque Gomes, os gestores J
 - **Cores por situação**: laranja em andamento, amarelo atenção, vermelho crítico, verde concluído.
 - Personalização completa (tema, etapas, cartões, alertas, equipe) salva no navegador.
 
+## Módulo Layout e normas (`layout.html`)
+
+Diagnóstico por imagem com pontos marcados na foto; antes e depois sobre a foto real; planta 2D arrastável e vista 3D (three.js); projeto do layout por algoritmo ou pelo Claude; checklist de inspeção por norma que alimenta o plano de ação; exportação Excel. Referências: NR-12, NR-17, NR-11, NR-10, NR-26, NR-23, NR-8, ISO 45001, ISO 9001, ISO 14001, NBR 15524, NBR IEC 61439. Diagnóstico preliminar: validar com o SESMT. Rostos e documentos de clientes foram desfocados nas fotos públicas.
+
 ## Estrutura
 
 | Arquivo | Uso |
 |---|---|
+| `layout.html` | Módulo de adequação de layout e normas |
 | `index.html` | Demo standalone (dados fictícios), publicada no GitHub Pages |
 | `dashSupervisorioOP.jsp` | Componente para publicar como dashboard HTML5/JSP no Sankhya |
 | `syntech_logo.svg` | Logo Syntech |
