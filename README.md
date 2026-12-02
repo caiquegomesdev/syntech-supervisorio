@@ -1,6 +1,6 @@
 # Syntech · Gestão de produção, serviços e segurança
 
-Plataforma da TW Automação para acompanhar Ordens de Produção e de Serviço (montagem de quadros, manutenção e outros serviços), máquinas e segurança (NR-12), equipe e adequação de layout às normas, integrada ao Sankhya ERP.
+Plataforma da TW Automação para acompanhar Ordens de Produção e de Serviço (montagem de quadros, manutenção e outros serviços), máquinas e segurança (NR-12), equipe e redesenho de ambientes com IA (Syntech Studio), integrada ao Sankhya ERP.
 
 **Demo online:** abra o `index.html` publicado no GitHub Pages. Todos os dados da demo são fictícios.
 
@@ -35,15 +35,20 @@ A tela inicial mostra 25 usuários: o administrador Caíque Gomes, os gestores J
 - **Cores por situação**: laranja em andamento, amarelo atenção, vermelho crítico, verde concluído.
 - Personalização completa (tema, etapas, cartões, alertas, equipe) salva no navegador.
 
-## Módulo Layout e normas (`layout.html`)
+## Syntech Studio (`layout.html`)
 
-Diagnóstico por imagem com pontos marcados na foto; antes e depois sobre a foto real; planta 2D arrastável e vista 3D (three.js); projeto do layout por algoritmo ou pelo Claude; checklist de inspeção por norma que alimenta o plano de ação; exportação Excel. Referências: NR-12, NR-17, NR-11, NR-10, NR-26, NR-23, NR-8, ISO 45001, ISO 9001, ISO 14001, NBR 15524, NBR IEC 61439. Diagnóstico preliminar: validar com o SESMT. Rostos e documentos de clientes foram desfocados nas fotos públicas.
+Redesenho fotorrealista de ambientes industriais com IA (Google Gemini), no estilo Interior AI / RoomFlip: envie a foto do ambiente, escolha o tipo de espaço (bancada, almoxarifado, estoque, área de testes, galpão, oficina, expedição, escritório), os objetivos (NR-12, NR-17, 5S, NR-11, NR-26, NR-23, NR-10, fluxo enxuto), o nível de mudança (leve, médio, completo) e o acabamento. A IA devolve a proposta no mesmo ângulo da foto, com comparador antes/depois, até 3 variações, lista do que mudou, download (proposta ou antes e depois lado a lado) e histórico salvo no navegador.
+
+A chave do Gemini fica num Cloudflare Worker (pasta `worker/`), nunca no site. Passo a passo em [`worker/README.md`](worker/README.md). Sem Worker configurado, o modo simulação permite testar a tela.
+
+Visualização conceitual: não substitui apreciação de risco (NR-12), análise ergonômica (NR-17) nem projeto de profissional habilitado.
 
 ## Estrutura
 
 | Arquivo | Uso |
 |---|---|
-| `layout.html` | Módulo de adequação de layout e normas |
+| `layout.html` | Syntech Studio: redesenho de ambientes com IA |
+| `worker/` | Cloudflare Worker que guarda a chave do Gemini (deploy com wrangler) |
 | `index.html` | Demo standalone (dados fictícios), publicada no GitHub Pages |
 | `dashSupervisorioOP.jsp` | Componente para publicar como dashboard HTML5/JSP no Sankhya |
 | `syntech_logo.svg` | Logo Syntech |
