@@ -952,8 +952,8 @@ function loadStatusOpts(){
 }
 
 /* ---------- dados de demonstra\u00e7\u00e3o (modo fora do Sankhya) ---------- */
-var DEMO_GEST=["ANDR\u00c9 MACHADO","BEATRIZ CAMPOS","CL\u00c1UDIO REIS","DANIELA PRADO","EDUARDO SALES"];
-var DEMO_COLAB=["ANA SOUZA","BRUNO LIMA","CARLA DIAS","DIEGO ROCHA","ELISA MOURA","F\u00c1BIO NUNES","GABRIELA TORRES","HEITOR MENDES","IGOR SANTANA","JULIANA COSTA","KLEBER ARAG\u00c3O","LARISSA PINTO","MARCOS VIEIRA","NAT\u00c1LIA BRITO","OT\u00c1VIO RAMOS","PAULA FREITAS","RAFAEL MOTA","SABRINA LOPES","TIAGO NERY"];
+var DEMO_GEST=["JULIA","JO\u00c3O","BRUNO","BIANCA"];
+var DEMO_COLAB=["ANA SOUZA","BERNARDO LIMA","CARLA DIAS","DIEGO ROCHA","ELISA MOURA","F\u00c1BIO NUNES","GABRIELA TORRES","HEITOR MENDES","IGOR SANTANA","JULIANA COSTA","KLEBER ARAG\u00c3O","LARISSA PINTO","MARCOS VIEIRA","NAT\u00c1LIA BRITO","OT\u00c1VIO RAMOS","PAULA FREITAS","RAFAEL MOTA","SABRINA LOPES","TIAGO NERY"];
 function demoData(){
  /* DADOS FICT\u00cdCIOS - apenas para demonstra\u00e7\u00e3o fora do Sankhya */
  var pas=[[9001,"QUADRO COMANDO PARTIDA DIRETA TRIF 5CV 220V"],[9002,"QUADRO COMANDO ESTRELA-TRI\u00c2NGULO 20CV 380V"],[9003,"QUADRO BOMBAS DUPLO ALTERNADO 2X3CV 220V"],[9004,"QUADRO SOFT-STARTER 15CV 380V"],[9005,"QUADRO INVERSOR DE FREQU\u00caNCIA 2CV 220V"],[9006,"QUADRO DISTRIBUI\u00c7\u00c3O 12 CIRCUITOS"],[9007,"PAINEL AUTOMA\u00c7\u00c3O CLP 24VCC"],[9008,"KIT PROTE\u00c7\u00c3O MOTOR 4-6A"],[9009,"QUADRO RECALQUE SIMPLES 7,5CV"],[9010,"QUADRO ILUMINA\u00c7\u00c3O C/ TEMPORIZADOR"]];
@@ -1222,13 +1222,13 @@ function collabs(){
  });
  return Object.keys(M).sort().map(function(k){var g=M[k];g.papel=(EQ[k]||{}).papel||"colab";g.late=g.ops.filter(function(r){return prazoOP(r).rest<0;}).length+g.os.filter(function(x){return x.o.DTPREV&&x.o.DTPREV<iso(today0());}).length;return g;});
 }
-function ini(n){var p=nm(n).split(/\s+/);return (p[0]||"").charAt(0)+(p.length>1?p[p.length-1].charAt(0):"");}
+function ini(n){var p=nm(n).split(/\s+/);return p.length>1?p[0].charAt(0)+p[p.length-1].charAt(0):(p[0]||"").slice(0,2);}
 var AVC=[["#FDEBDC","#B2540C"],["#DBEAFE","#1D4ED8"],["#DCFCE7","#15803D"],["#EDE9FE","#6D28D9"],["#FCE7F3","#BE185D"],["#CFFAFE","#0E7490"],["#FEF3C7","#A16207"],["#E7E1D8","#2B2825"]];
 function avc(n){var s=0;n=nm(n);for(var i=0;i<n.length;i++)s=(s*31+n.charCodeAt(i))%9973;return AVC[s%AVC.length];}
 function avHTML(n,cls){var c=avc(n);return '<span class="av'+(cls?" "+cls:"")+'" style="background:'+c[0]+';color:'+c[1]+'">'+h(ini(n))+'</span>';}
 function vColabHome(){
  var L=equipeList(),qq=norm(S.cmQ||"");if(qq)L=L.filter(function(g){return norm(g.nome).indexOf(qq)>=0;});
- var G=L.filter(function(p){return p.papel!=="colab";}),T=L.filter(function(p){return p.papel==="colab";});
+ var G=L.filter(function(p){return p.papel!=="colab";}).sort(function(a,b){return (a.papel==="admin"?0:1)-(b.papel==="admin"?0:1)||(a.nome>b.nome?1:-1);}),T=L.filter(function(p){return p.papel==="colab";});
  function tile(p){return '<button class="ch-t'+(p.papel!=="colab"?" gs":"")+'" data-who="'+h(p.nome)+'" data-pap="'+p.papel+'">'+avHTML(p.nome)+'<span class="ch-n">'+h(p.nome)+'</span>'+(p.papel==="admin"?'<span class="ch-adm">Administrador</span>':'')+'</button>';}
  function sec(t,arr,cls){return arr.length?'<section class="ch-sec"><h2>'+t+'<span>'+arr.length+'</span></h2><div class="ch-g '+(cls||"")+'">'+arr.map(tile).join("")+'</div></section>':'';}
  return '<div class="ch-w"><div class="ch-bar"><div class="srch ch-s">'+ic("srch")+'<input id="cmQ" placeholder="Procurar pelo nome" value="'+h(S.cmQ||"")+'" autocomplete="off"></div></div>'+
