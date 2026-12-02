@@ -1,0 +1,12 @@
+name = "syntech-studio"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Origens liberadas (site no GitHub Pages). Separe por vírgula.
+ALLOWED_ORIGINS = "https://caiquegomesdev.github.io"
+GEMINI_MODEL = "gemini-2.5-flash-image"
+
+# Segredos (NÃO coloque aqui):
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put APP_CODE        (opcional, código de acesso da equipe)
