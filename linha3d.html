@@ -91,7 +91,7 @@ var sc=sun.shadow.camera;sc.left=-28;sc.right=28;sc.top=20;sc.bottom=-20;sc.near
 SC.add(new T.AmbientLight(0xffffff,0.08));
 if(T.RoomEnvironment){try{var pmg=new T.PMREMGenerator(R);SC.environment=pmg.fromScene(new T.RoomEnvironment(),0.04).texture;HEMI.intensity=0.28;}catch(e){}}
 (function(){var c=document.createElement("canvas");c.width=16;c.height=512;var g=c.getContext("2d"),gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,"#4f7fb8");gr.addColorStop(0.45,"#a9c4de");gr.addColorStop(0.52,"#e6ecef");gr.addColorStop(1,"#8f918d");g.fillStyle=gr;g.fillRect(0,0,16,512);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
- var sky=new T.Mesh(new T.SphereGeometry(180,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide,fog:false,depthWrite:false}));sky.renderOrder=-1;SC.add(sky);SC.background=new T.Color(0xa9c4de);SC.fog=new T.Fog(0xc9d6e0,80,175);})();
+ var sky=new T.Mesh(new T.SphereGeometry(180,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide,fog:false,depthWrite:false}));sky.renderOrder=-1;SC.add(sky);SC.background=new T.Color(0xa9c4de);SC.fog=new T.FogExp2(0xc9d6e0,0.0055);})();
 [[-12,-3],[0,-3],[12,-3],[-12,4],[0,4],[12,4]].forEach(function(p){var l=new T.PointLight(0xfff6e5,0.28,22,1.6);l.position.set(p[0],7,p[1]);SC.add(l);});
 /* ---------------- utilidades ---------------- */
 function W(x,z){return [x-20,z-10];}
@@ -138,7 +138,7 @@ var tTV=canvasTex(640,360,function(g,w,h){g.fillStyle="#f4f2ee";g.fillRect(0,0,w
  ["Kit","Base","Mecânica","Tubulação","Integração","Teste","Expedição"].forEach(function(n,i){var y=170+i*26;g.fillStyle="#444";g.font="500 15px Inter,Arial";g.fillText(n,16,y+15);g.fillStyle="#e3ded6";g.fillRect(130,y+3,480,14);g.fillStyle=i===5?"#DD0021":"#F57F26";g.fillRect(130,y+3,[180,260,320,220,300,120,90][i],14);});});
 var tSky=null;
 /* ---------------- materiais ---------------- */
-var mWall=M("#dcd5c9",0.95),mBand=M("#8f9497",0.85),mConcCol=M("#cfc8bd",0.9),mSteel=M("#8c949b",0.45,0.75),mDark=M("#2a2c30",0.55,0.5),mBlack=M("#161719",0.6,0.4),
+var tWallN=normalFrom(hC,1.2,[8,2]);var mWall=M("#dcd5c9",0.95,0,{normalMap:tWallN}),mBand=M("#8f9497",0.85),mConcCol=M("#cfc8bd",0.9),mSteel=M("#8c949b",0.45,0.75),mDark=M("#2a2c30",0.55,0.5),mBlack=M("#161719",0.6,0.4),
  mYel=M("#F2C200",0.4,0.15,{cc:0.4}),mOrg=M("#F57F26",0.5,0.1),mRed=M("#C8161D",0.32,0.15,{cc:0.6}),mRedP=M("#B5121A",0.38,0.1,{cc:0.5}),mBlue=M("#1f4f93",0.5,0.2),mGreen=M("#2E8B4F",0.55,0.25),
  mWood=M("#b68a55",0.85),mWood2=M("#9b7444",0.9),mWhite=M("#f2f2ef",0.6),mGlass=M("#bfe3ff",0.05,0.1,{transparent:true,opacity:0.18}),mAlu=M("#c9ccd0",0.35,0.85),
  mRubber=M("#1b1b1b",0.95),mShirt=M("#1d4ed8",0.8),mPants=M("#2b3440",0.85),mSkin=M("#c99a76",0.7),mHelm=M("#f5f5f5",0.35),mCopper=M("#b87333",0.4,0.8),
@@ -179,8 +179,8 @@ binRack(GB,1.3,18.7,5.4,0.8);binRack(GB,1.3,16.4,2.1,0.8,-Math.PI/2);
  B(GB,0.45,0.42,0.45,mOrg,mx,hh-0.38,(a[1]+b[1])/2);CY(GB,0.015,0.015,1.7,mSteel,mx,hh-1.45,(a[1]+b[1])/2,6);var hk=add(GB,new T.TorusGeometry(0.09,0.025,8,16,4.2),mSteel,mx,hh-2.35,(a[1]+b[1])/2);hk.rotation.z=1;
  var pl=plate(GB,"Capacidade 2 t",{bg:"#1F1F22",fg:"#FFE600",fs:34},mx,hh+0.03,b[1]+0.15,0,0.22);})();
 /* tanque de teste (comum) */
-(function(){var c=W(31,17.9);B(GB,4.6,1.5,2.6,M("#d9b300",0.45,0.35),c[0],0.75,c[1]);B(GB,4.7,0.08,2.7,mYel,c[0],1.52,c[1]);
- var col=W(32.8,16.9);CY(GB,0.17,0.17,3.6,mBlue,col[0],1.8,col[1]);var pipe=CY(GB,0.08,0.08,3.2,M("#2f7a4b",0.4,0.5),c[0]-0.6,1.9,c[1]-1.45);pipe.rotation.z=Math.PI/2;
+(function(){var c=W(34,17.9);B(GB,4.6,1.5,2.6,M("#d9b300",0.45,0.35),c[0],0.75,c[1]);B(GB,4.7,0.08,2.7,mYel,c[0],1.52,c[1]);
+ var col=W(35.8,16.9);CY(GB,0.17,0.17,3.6,mBlue,col[0],1.8,col[1]);var pipe=CY(GB,0.08,0.08,3.2,M("#2f7a4b",0.4,0.5),c[0]-0.6,1.9,c[1]-1.45);pipe.rotation.z=Math.PI/2;
  var gauge=add(GB,new T.CylinderGeometry(0.09,0.09,0.04,20),mWhite,col[0],1.6,col[1]+0.2);gauge.rotation.x=Math.PI/2;})();
 /* sala de quadros: divisórias (comum) */
 (function(){var hh=2.6;function seg(x0,z0,x1,z1){var c=W((x0+x1)/2,(z0+z1)/2),w=Math.abs(x1-x0)||0.06,d=Math.abs(z1-z0)||0.06;B(GB,w,hh,d,mGlass,c[0],hh/2+0.0,c[1]).castShadow=false;B(GB,w+0.02,0.06,d+0.02,mAlu,c[0],hh,c[1]);B(GB,w+0.02,0.9,d+0.02,M("#d7d2c9",0.8),c[0],0.45,c[1]);}
@@ -211,28 +211,46 @@ function lineRect(g,x0,z0,x1,z1,mat,w){w=w||0.1;floorRect(g,x0,z0,x1,z0+w,mat,0.
 floorRect(GP,1,10.6,39.5,15.6,new T.MeshStandardMaterial({map:tEpoxy,roughness:0.5}),0.004);
 lineRect(GP,1,10.6,39.5,15.6,mLineY);floorRect(GP,0,8.2,40,8.3,mLineY,0.01);floorRect(GP,0,9.7,40,9.8,mLineY,0.01);
 for(var cx=2;cx<39;cx+=3){(function(cx){var sh=new T.Shape();sh.moveTo(0,0.25);sh.lineTo(0.5,0);sh.lineTo(0,-0.25);sh.lineTo(0.12,0);sh.lineTo(0,0.25);var m=add(GP,new T.ShapeGeometry(sh),new T.MeshBasicMaterial({color:0x16A34A}),W(cx,9)[0],0.012,W(cx,9)[1],0,false);m.rotation.x=-Math.PI/2;})(cx);}
-lineRect(GP,1,0.3,23,3.6,mLineY);lineRect(GP,1,16.2,7,19.85,mLineY);lineRect(GP,28,16.2,34,19.85,mLineY);lineRect(GP,34,16.2,39.85,19.85,mLineW);lineRect(GP,7,4,17,7.5,mLineY);
+lineRect(GP,1,0.3,23,3.6,mLineY);lineRect(GP,1,16.2,7,19.85,mLineY);lineRect(GP,31,16.2,37,19.85,mLineY);lineRect(GP,37,16.2,39.85,19.85,mLineW);lineRect(GP,7,4,17,7.5,mLineY);
 var tz=tZeb.clone();tz.needsUpdate=true;tz.wrapS=tz.wrapT=T.RepeatWrapping;tz.repeat.set(3,2.5);floorRect(GP,1,4,6,7.5,new T.MeshBasicMaterial({map:tz}),0.008);
 var tz2=tZeb.clone();tz2.needsUpdate=true;tz2.wrapS=tz2.wrapT=T.RepeatWrapping;tz2.repeat.set(1,1);floorRect(GP,0,5.2,1.3,6.8,new T.MeshBasicMaterial({map:tz2}),0.009);
 [[0.05,9.2],[39.9,16.4],[23.95,4]].forEach(function(e){var x0=e[0]<1?0:(e[0]>39?38.9:23),z0=e[1]-0.5;var tr=tZebR.clone();tr.needsUpdate=true;floorRect(GP,x0+(e[0]>39?0:0.05),z0,x0+1.05,z0+1,new T.MeshBasicMaterial({map:tr}),0.009);});
-var tz3=tZeb.clone();tz3.needsUpdate=true;tz3.wrapS=tz3.wrapT=T.RepeatWrapping;tz3.repeat.set(4,2);lineRect(GP,28.2,16.3,33.8,19.8,new T.MeshBasicMaterial({map:tz3}),0.25);
-(function(){[[28.4,16.35],[33.6,16.35],[28.4,19.6],[33.6,19.6]].forEach(function(p){var q=W(p[0],p[1]);B(GP,0.06,1.1,0.06,mYel,q[0],0.55,q[1]);});var a=W(31,16.35);B(GP,5.2,0.05,0.05,mYel,a[0],1.1,a[1]);B(GP,5.2,0.05,0.05,mYel,a[0],0.6,a[1]);var b=W(28.4,18);B(GP,0.05,0.05,3.25,mYel,b[0],1.1,b[1]);B(GP,0.05,0.05,3.25,mYel,b[0],0.6,b[1]);var c=W(33.6,18);B(GP,0.05,0.05,3.25,mYel,c[0],1.1,c[1]);B(GP,0.05,0.05,3.25,mYel,c[0],0.6,c[1]);
- plate(GP,"Área de ensaio · acesso restrito",{bg:"#FFE600",fg:"#111",fs:28},W(31,16.33)[0],1.35,W(31,16.33)[1]-0.01,Math.PI,0.2);})();
-var ST=[{x:3.3,n:"0",t:"Kit da ordem"},{x:9,n:"1",t:"Base"},{x:15,n:"2",t:"Montagem mecânica"},{x:20.5,n:"3",t:"Tubulação"},{x:25.5,n:"4",t:"Integração elétrica"},{x:31,n:"5",t:"Teste final"},{x:36.5,n:"6",t:"Expedição"}];
+var tz3=tZeb.clone();tz3.needsUpdate=true;tz3.wrapS=tz3.wrapT=T.RepeatWrapping;tz3.repeat.set(4,2);lineRect(GP,31.2,16.3,36.8,19.8,new T.MeshBasicMaterial({map:tz3}),0.25);
+(function(){[[31.4,16.35],[36.6,16.35],[31.4,19.6],[36.6,19.6]].forEach(function(p){var q=W(p[0],p[1]);B(GP,0.06,1.1,0.06,mYel,q[0],0.55,q[1]);});var a=W(34,16.35);B(GP,5.2,0.05,0.05,mYel,a[0],1.1,a[1]);B(GP,5.2,0.05,0.05,mYel,a[0],0.6,a[1]);var b=W(31.4,18);B(GP,0.05,0.05,3.25,mYel,b[0],1.1,b[1]);B(GP,0.05,0.05,3.25,mYel,b[0],0.6,b[1]);var c=W(36.6,18);B(GP,0.05,0.05,3.25,mYel,c[0],1.1,c[1]);B(GP,0.05,0.05,3.25,mYel,c[0],0.6,c[1]);
+ plate(GP,"Área de ensaio · acesso restrito",{bg:"#FFE600",fg:"#111",fs:28},W(34,16.33)[0],1.35,W(34,16.33)[1]-0.01,Math.PI,0.2);})();
+var ST=[
+ {x:2.9,n:"0",t:"Conferência e kit",pop:"POP 1",it:["Conferir a Ordem de Produção e o croqui de montagem","Separar estrutura metálica e materiais do skid","Conferir modelos, códigos e quantidades de bombas, motores, conexões e mangotes","Separar materiais de suportes e sobrebases","Conferir a disponibilidade dos painéis de comando"]},
+ {x:7.8,n:"1",t:"Estrutura e sobrebases",pop:"POP 2 e 3",it:["Posicionar a estrutura em bancada e conferir esquadro","Marcar e furar pontos de fixação conforme o croqui","Cortar e encaixar perfis das sobrebases","Conferir altura, nivelamento e alinhamento","Ponto de solda, conferência dimensional e solda definitiva","Inspeção visual das soldas"]},
+ {x:15,n:"2",t:"Bombas e motores",pop:"POP 5",it:["Posicionar bombas diesel, elétrica e jockey pela talha","Conferir alinhamento e marcar a fixação","Furar as bases quando aplicável","Fixar com parafusos e conferir estabilidade","Verificar o alinhamento motor-bomba"]},
+ {x:20.2,n:"3",t:"Manifolds e hidráulica",pop:"POP 4, 6 e 7",it:["Manifolds de sucção e recalque em tubo DN 2.1/2\" (pré-fabricados)","Saídas de 2\" e 1.1/2\" para bombas principal e reserva","Montar conexões bombas-manifolds, válvulas, uniões e flanges","Mangotes flexíveis de inox na jockey, com niple galvanizado","Suportes metálicos, alinhamento e aperto das conexões"]},
+ {x:24.8,n:"4",t:"Painéis e elétrica",pop:"POP 8",it:["Conferir painéis das bombas diesel, elétrica e jockey","Instalar suportes e fixar os painéis","Prensa-cabos e interligações com motores e pressostatos","Identificar cabos e terminais","Conferir as conexões pelos diagramas"]},
+ {x:29.4,n:"5",t:"Pintura e acabamento",pop:"POP 9",it:["Limpeza geral, remoção de respingos e rebarbas","Preparar superfícies e aplicar proteção anticorrosiva","Pintar bombas na cor vermelha quando aplicável","Conferir uniformidade e identificações legíveis"]},
+ {x:33.9,n:"6",t:"Inspeção e testes",pop:"POP 10 a 15",it:["Inspeção preliminar: fixação, conexões, pressostatos e manômetros","Teste de estanqueidade hidráulica","Teste da bomba jockey em modo automático","Teste da bomba elétrica: fases, rotação, corrente, pressão e vazão","Teste da bomba diesel: óleo, baterias, arrefecimento e acionamento","Teste integrado: sequência de acionamento e sinalização"]},
+ {x:38.0,n:"7",t:"Liberação e expedição",pop:"POP 16",it:["Registrar vazão, pressão, tensão, corrente e baterias","Registrar testes manuais, automáticos e estanqueidade","Limpeza final e fotos do conjunto","Identificar o equipamento com a Ordem de Produção","Relatório de inspeção e liberação da supervisão"]}];
 ST.forEach(function(s,i){var p=W(s.x,13);
  if(i===0){var cart=new T.Group();B(cart,1.4,0.04,0.8,mSteel,0,0.35,0);B(cart,1.4,0.04,0.8,mSteel,0,0.85,0);[[-0.68,-0.38],[0.68,-0.38],[-0.68,0.38],[0.68,0.38]].forEach(function(o){B(cart,0.04,0.9,0.04,mSteel,o[0],0.5,o[1]);var w=CY(cart,0.06,0.06,0.04,mRubber,o[0],0.06,o[1]);w.rotation.x=Math.PI/2;});
   for(var b=0;b<3;b++){B(cart,0.4,0.22,0.6,mOrg,-0.45+b*0.45,0.98,0);B(cart,0.4,0.18,0.6,M("#1f4f93",0.6),-0.45+b*0.45,0.48,0);}plate(cart,"OP 3062 · OS 2059 · entrega 12/12",{bg:"#fff",fg:"#111",fs:26},0,1.2,0.41,0,0.16);cart.position.set(p[0],0,p[1]);GP.add(cart);}
- else{var sk=skid(i===5?4:(i===6?6:i));sk.name="skid";sk.position.set(p[0],0,p[1]);GP.add(sk);}
- var bz=W(s.x,16);var bench=new T.Group();B(bench,2.1,0.05,0.8,mSteel,0,0.95,0);[[-1,-0.35],[1,-0.35],[-1,0.35],[1,0.35]].forEach(function(o){B(bench,0.05,0.93,0.05,mDark,o[0],0.47,o[1]);});B(bench,2.0,0.03,0.7,mDark,0,0.25,0);
+ else{var sk=skid(i>=7?6:(i>=4?4:i));sk.name="skid";sk.position.set(p[0],0,p[1]);GP.add(sk);}
+ if(i===7){var sgx=new T.Group();}var bz=W(s.x,16);var bench=new T.Group();if(i===5||i===7)bench.visible=false;B(bench,2.1,0.05,0.8,mSteel,0,0.95,0);[[-1,-0.35],[1,-0.35],[-1,0.35],[1,0.35]].forEach(function(o){B(bench,0.05,0.93,0.05,mDark,o[0],0.47,o[1]);});B(bench,2.0,0.03,0.7,mDark,0,0.25,0);
  var pg=add(bench,new T.PlaneGeometry(2.0,1.0),new T.MeshStandardMaterial({map:tPeg,roughness:0.8}),0,1.75,0.4,Math.PI,false);B(bench,2.06,1.06,0.03,mDark,0,1.75,0.42);
  var it=plate(bench,"Instrução de trabalho · posto "+s.n,{bg:"#fff",fg:"#1F1F22",fs:24},0.6,1.15,-0.35,Math.PI,0.12);it.rotation.x=-0.5;
  bench.position.set(bz[0],0,bz[1]);GP.add(bench);
  var mat=W(s.x,15.05);floorRect(GP,s.x-1,14.75,s.x+1,15.35,M("#1b1b1b",0.95),0.012);
- var sg=new T.Group();B(sg,2.2,0.5,0.04,mOrg,0,0,0);plate(sg,s.n+" · "+s.t,{bg:"#F57F26",fg:"#fff",fs:40,round:0},0,0,0.03,0,0.34);plate(sg,s.n+" · "+s.t,{bg:"#F57F26",fg:"#fff",fs:40,round:0},0,0,-0.03,Math.PI,0.34);
+ var sg=new T.Group();B(sg,2.9,0.62,0.04,mOrg,0,0,0);plate(sg,s.n+" · "+s.t,{bg:"#F57F26",fg:"#fff",fs:40,round:0},0,0.08,0.03,0,0.3);plate(sg,s.n+" · "+s.t,{bg:"#F57F26",fg:"#fff",fs:40,round:0},0,0.08,-0.03,Math.PI,0.3);plate(sg,"Procedimento padrão · "+s.pop,{bg:"#F57F26",fg:"#fff",fs:28,round:0},0,-0.18,0.03,0,0.16);plate(sg,"Procedimento padrão · "+s.pop,{bg:"#F57F26",fg:"#fff",fs:28,round:0},0,-0.18,-0.03,Math.PI,0.16);
  CY(sg,0.01,0.01,1.6,mDark,-0.9,1.05,0,4);CY(sg,0.01,0.01,1.6,mDark,0.9,1.05,0,4);sg.position.set(p[0],3.4,W(0,11.2)[1]);GP.add(sg);
- if(i>0&&i<6){var lp=W(s.x,13);var lt=new T.SpotLight(0xffffff,0.35,9,0.7,0.6);lt.position.set(lp[0],5.5,lp[1]);lt.target.position.set(lp[0],0,lp[1]);GP.add(lt,lt.target);}
+ if(i>0&&i<7){var lp=W(s.x,13);var lt=new T.SpotLight(0xffffff,0.35,9,0.7,0.6);lt.position.set(lp[0],5.5,lp[1]);lt.target.position.set(lp[0],0,lp[1]);GP.add(lt,lt.target);}
 });
-person(GP,15.8,14.3,Math.PI*0.9);person(GP,20,14.4,Math.PI);person(GP,31.9,14.5,Math.PI*1.1);person(GP,4.2,14.1,Math.PI);
+person(GP,15.8,14.3,Math.PI*0.9);person(GP,19.8,14.4,Math.PI);person(GP,34.6,14.5,Math.PI*1.1);person(GP,3.6,14.1,Math.PI);person(GP,29.4,14.3,Math.PI*1.05);
+/* cabine de pintura (posto 5) */
+(function(){var c=W(29.4,13),hh=3,mCur=M("#e9eef2",0.8,0,{transparent:true,opacity:0.55,side:T.DoubleSide});
+ [[-1.9,-2.2],[1.9,-2.2],[-1.9,2.2],[1.9,2.2]].forEach(function(o){B(GP,0.08,hh,0.08,mSteel,c[0]+o[0],hh/2,c[1]+o[1]);});
+ B(GP,3.9,0.08,0.08,mSteel,c[0],hh,c[1]-2.2);B(GP,3.9,0.08,0.08,mSteel,c[0],hh,c[1]+2.2);B(GP,0.08,0.08,4.4,mSteel,c[0]-1.9,hh,c[1]);B(GP,0.08,0.08,4.4,mSteel,c[0]+1.9,hh,c[1]);
+ var w1=add(GP,new T.PlaneGeometry(3.8,hh-0.1),mCur,c[0],hh/2,c[1]-2.2,0,false);var w2=add(GP,new T.PlaneGeometry(3.8,hh-0.1),mCur,c[0],hh/2,c[1]+2.2,0,false);
+ [-1.9,1.9].forEach(function(dx){[-1.6,1.6].forEach(function(dz){var cp=add(GP,new T.PlaneGeometry(1.2,hh-0.1),mCur,c[0]+dx,hh/2,c[1]+dz,Math.PI/2,false);});});
+ B(GP,1.2,0.35,1.2,M("#9aa0a6",0.4,0.7),c[0],hh+0.2,c[1]);CY(GP,0.28,0.28,4.8,M("#9aa0a6",0.4,0.7),c[0],hh+2.6,c[1]);
+ plate(GP,"Cabine de pintura · uso obrigatório de respirador",{bg:"#1d5fb0",fg:"#fff",fs:28},c[0],2.55,c[1]+2.21,0,0.2);
+ var ar=W(26.9,16.7);B(GP,0.9,1.8,0.5,M("#d9b300",0.5,0.3),ar[0],0.9,ar[1]);plate(GP,"Inflamáveis",{bg:"#DD0021",fg:"#fff",fs:30},ar[0],1.5,ar[1]+0.26,0,0.16);
+ var ex=W(27.4,15.6);CY(GP,0.09,0.09,0.55,mRed,ex[0],0.3,ex[1]);})();
 /* TV Syntech */
 var TVS=null,mTV=new T.MeshBasicMaterial({map:tTV});
 (function(){var p=W(23.4,10.75);[-0.85,0.85].forEach(function(dx){CY(GP,0.035,0.035,2.9,mDark,p[0]+dx,1.45,p[1]);B(GP,0.5,0.04,0.45,mDark,p[0]+dx,0.02,p[1]);});
@@ -254,7 +272,7 @@ person(GP,29.6,2.5,0,true);person(GP,33.6,2.5,0,true);
 /* eletrocalha aérea */
 (function(){var a=W(20,10.55);B(GP,39,0.08,0.3,mSteel,a[0],3.0,a[1]);for(var x=2;x<40;x+=4){var q=W(x,10.55);CY(GP,0.01,0.01,5,mSteel,q[0],5.5,q[1],4);}})();
 /* expedição: pallet */
-(function(){var q=W(37,18.2);B(GP,1.2,0.14,1,mWood,q[0],0.07,q[1]);B(GP,1.1,0.9,0.9,mWood2,q[0],0.6,q[1]);})();
+(function(){var q=W(38.5,18.3);B(GP,1.2,0.14,1,mWood,q[0],0.07,q[1]);B(GP,1.1,0.9,0.9,mWood2,q[0],0.6,q[1]);})();
 /* ---------------- hoje ---------------- */
 (function(){var mg=new T.InstancedMesh(motorGeo,M("#ffffff",0.5,0.4),46),dm=new T.Object3D(),col=new T.Color();
  for(var i=0;i<46;i++){var p=W(1+rnd()*21,3.8+rnd()*3.8);dm.position.set(p[0],0.16,p[1]);dm.rotation.set(0,rnd()*3,Math.PI/2);var s=0.8+rnd()*0.9;dm.scale.set(s,s,s);dm.updateMatrix();mg.setMatrixAt(i,dm.matrix);mg.setColorAt(i,col.set(motorCols[i%motorCols.length]));}
@@ -282,8 +300,8 @@ person(GP,29.6,2.5,0,true);person(GP,33.6,2.5,0,true);
  [[0,12,Math.PI/2,"epi","USO OBRIGATÓRIO|DE EPI"],[0,6.9,Math.PI/2,"ele","RISCO|ELÉTRICO"],[23.2,0,0,"epi","USO OBRIGATÓRIO|DE EPI"]].forEach(function(s){var q=W(s[0],s[1]),dx=Math.sin(s[2])*0.02,dz=Math.cos(s[2])*0.02;add(GB,new T.PlaneGeometry(0.5,0.66),new T.MeshStandardMaterial({map:sign(s[3],s[4]),roughness:0.6}),q[0]+dx,1.9,q[1]+dz,s[2],false);});
  var pc=W(15,15.2);add(GB,new T.PlaneGeometry(0.45,0.6),new T.MeshStandardMaterial({map:sign("warn","CARGA|SUSPENSA"),roughness:0.6}),pc[0],3.55,pc[1]+0.16,0,false);
  var dh=W(40.4,12.15);var hous=CY(GB,0.32,0.32,5.9,M("#9aa0a6",0.45,0.7),dh[0],4.95,dh[1]);hous.rotation.x=Math.PI/2;
- [[1.4,0.6,21,1.1],[1.3,18.7,5.4,0.9],[28.7,16.6,4.6,2.6]].forEach(function(r){var c=W(r[0]+r[2]/2,r[1]+r[3]/2);blob(GB,c[0],c[1],r[2]+0.8,r[3]+0.8);});
- [3.3,9,15,20.5,25.5,31,36.5].forEach(function(x){var b=W(x,16);blob(GP,b[0],b[1],2.6,1.3);});
+ [[1.4,0.6,21,1.1],[1.3,18.7,5.4,0.9],[31.7,16.6,4.6,2.6]].forEach(function(r){var c=W(r[0]+r[2]/2,r[1]+r[3]/2);blob(GB,c[0],c[1],r[2]+0.8,r[3]+0.8);});
+ [2.9,7.8,15,20.2,24.8,33.9].forEach(function(x){var b=W(x,16);blob(GP,b[0],b[1],2.6,1.3);});
  [24.6,28.3,32.3,36.3].forEach(function(x){var b=W(x+1.3,1.5);blob(GP,b[0],b[1],3,1.3);});
  var cd=W(20,10.45);for(var i=0;i<3;i++){var cb=CY(GP,0.012,0.012,39,i===0?mDark:M(["#111","#1d4ed8","#c8161d"][i],0.6),cd[0],3.06,cd[1]-0.08+i*0.06,6);cb.rotation.z=Math.PI/2;}
 })();
@@ -291,9 +309,10 @@ person(GP,29.6,2.5,0,true);person(GP,33.6,2.5,0,true);
 var NORMAS=[
  {x:12,z:9,t:"Corredor de circulação",n:["NR-12","NR-26","NBR 7195"],req:"Vias principais de circulação demarcadas e livres; a NR-12 pede no mínimo 1,20 m de largura nas vias principais. A NR-26 e a NBR 7195 definem o amarelo para demarcação.",lay:"Corredor de 1,60 m entre faixas amarelas, separado da linha, com setas de sentido. Nenhum material ou cabo no piso.",v:[0.75,1.12,8]},
  {x:15,z:13,t:"Pórtico como posto fixo",n:["NR-11","NR-12","NR-17"],req:"Movimentação de cargas com equipamento adequado, capacidade indicada e operador treinado; evitar levantamento manual de cargas pesadas.",lay:"A montagem mecânica fica sob o pórtico: bombas e motores são içados pela talha, com a capacidade sinalizada na viga.",v:[0.55,1.0,8]},
- {x:20.5,z:16,t:"Posto de trabalho",n:["NR-17","ISO 9001"],req:"Bancadas e mobiliário adequados à tarefa, com boa postura, alcance e possibilidade de alternar posição. Instrução de trabalho disponível no posto.",lay:"Bancada na altura do cotovelo, tapete antifadiga, ferramentas no quadro sombreado e instrução de trabalho com foto em cada posto.",v:[2.6,1.15,5.5]},
+ {x:20.2,z:16,t:"Posto de trabalho",n:["NR-17","ISO 9001"],req:"Bancadas e mobiliário adequados à tarefa, com boa postura, alcance e possibilidade de alternar posição. Instrução de trabalho disponível no posto.",lay:"Bancada na altura do cotovelo, tapete antifadiga, ferramentas no quadro sombreado e instrução de trabalho com foto em cada posto.",v:[2.6,1.15,5.5]},
  {x:12,z:13,t:"Espaço entre postos",n:["NR-12"],req:"Distância mínima entre máquinas e equipamentos de 0,60 m a 0,80 m, para circulação e manutenção seguras.",lay:"Postos a cada 5,5 m, com faixa livre ao redor. O skid se desloca sobre base com rodízio e trava, sem esforço de arrastar.",v:[0.3,0.95,9]},
- {x:31,z:17.6,t:"Teste final isolado",n:["NR-12","ISO 9001","NBR 13714"],req:"Área de ensaio isolada durante o teste com pressão e registro do resultado da inspeção. Requisitos do sistema conforme a especificação do cliente e a norma aplicável, por exemplo a NBR 13714.",lay:"Guarda-corpo, faixa zebrada e acesso restrito no tanque de teste. Checklist e fotos anexados à ordem no Syntech.",v:[0.9,1.0,9]},
+ {x:34,z:17.6,t:"Teste final isolado",n:["NR-12","ISO 9001","NBR 13714"],req:"Área de ensaio isolada durante o teste com pressão e registro do resultado da inspeção. Requisitos do sistema conforme a especificação do cliente e a norma aplicável, por exemplo a NBR 13714.",lay:"Guarda-corpo, faixa zebrada e acesso restrito no tanque de teste. Checklist e fotos anexados à ordem no Syntech.",v:[0.9,1.0,9]},
+ {x:29.4,z:15.6,t:"Cabine de pintura",n:["NR-6","NR-23","NR-26"],req:"Pintura em área ventilada e isolada, com EPI adequado (respirador e luvas), controle de fontes de ignição e inflamáveis armazenados conforme a ficha de segurança (FISPQ).",lay:"Cabine com cortinas e exaustão no posto 5, extintor ao lado e armário de inflamáveis fora da linha. Segue o item 9 do procedimento padrão.",v:[0.5,1.05,8]},
  {x:0.6,z:6,t:"Quadro geral de força",n:["NR-10","NBR 5410"],req:"Instalações elétricas sinalizadas, com acesso livre e desobstruído aos quadros.",lay:"Área zebrada em frente ao quadro geral, sem material armazenado. Cabos da linha em eletrocalha aérea.",v:[1.55,1.05,6]},
  {x:31,z:4,t:"Célula de quadros",n:["NBR IEC 61439","NR-10","NR-17"],req:"Conjuntos de manobra e comando de baixa tensão montados e verificados conforme a NBR IEC 61439; trabalho em bancada com boa postura.",lay:"Bancadas em U com placa inclinada, banquetas reguláveis, iluminação no posto e inspeção por checklist no B4.",v:[0.4,0.95,10]},
  {x:12,z:1.8,t:"Armazenagem",n:["NR-11"],req:"Materiais empilhados afastados no mínimo 0,50 m das estruturas laterais do prédio, sem obstruir portas, passagens e equipamentos de combate a incêndio.",lay:"Estantes de motores e bombas afastadas da parede, cargas nas prateleiras e nada no chão.",v:[0.25,1.05,8]},
@@ -327,6 +346,8 @@ function panelTex(p,isN,i){return canvasTex(1024,isN?700:420,function(g,w,h){g.f
  else{g.fillStyle="#fff";g.font="400 32px Inter,Arial";wrap(g,p.txt,36,y+20,950,42);}});}
 var PANELS=[];
 NORMAS.forEach(function(p,i){var t=panelTex(p,1,i),w=W(p.x,p.z),m=new T.Mesh(new T.PlaneGeometry(1.9,1.9*700/1024),new T.MeshBasicMaterial({map:t,transparent:true,side:T.DoubleSide}));m.position.set(w[0],1.75,w[1]);m.visible=false;m.userData.k="n";GPin.add(m);PANELS.push(m);});
+ST.forEach(function(s,i){var t=canvasTex(1024,700,function(g,w,h){g.fillStyle="rgba(20,21,25,.92)";g.fillRect(0,0,w,h);g.fillStyle="#F57F26";g.fillRect(0,0,w,10);g.fillStyle="#b9b4ac";g.font="600 28px Inter,Arial";g.fillText("Procedimento padrão · "+s.pop,36,58);g.fillStyle="#fff";g.font="800 46px Inter,Arial";g.fillText("Posto "+s.n+" · "+s.t,36,114);g.font="400 29px Inter,Arial";var y=170;s.it.forEach(function(x,k){g.fillStyle="#F57F26";g.fillText((k+1)+".",36,y);g.fillStyle="#fff";y=wrap(g,x,80,y,900,38)+8;});});
+ var w=W(s.x,15.2),m=new T.Mesh(new T.PlaneGeometry(1.9,1.9*700/1024),new T.MeshBasicMaterial({map:t,transparent:true,side:T.DoubleSide}));m.position.set(w[0],2.0,w[1]);m.visible=false;GPin.add(m);PANELS.push(m);});
 PROBS.forEach(function(p,i){var t=panelTex(p,0,i),w=W(p.x,p.z),m=new T.Mesh(new T.PlaneGeometry(1.7,1.7*420/1024),new T.MeshBasicMaterial({map:t,transparent:true,side:T.DoubleSide}));m.position.set(w[0],1.7,w[1]);m.visible=false;m.userData.k="p";GHin.add(m);PANELS.push(m);});
 var vtmp=new T.Vector3();
 function updPanels(){var near=mode==="W"||R.xr.isPresenting;CAM.getWorldPosition(vtmp);var best=null,bd=4.2;PANELS.forEach(function(m){m.visible=false;if(!near||!m.parent.visible)return;var d=Math.hypot(m.position.x-vtmp.x,m.position.z-vtmp.z);if(d<bd){bd=d;best=m;}});
@@ -335,19 +356,19 @@ function updPanels(){var near=mode==="W"||R.xr.isPresenting;CAM.getWorldPosition
 var scen="D",mode="T",step=-1,auto=false,autoT=0;
 var orb={tx:0,ty:0.6,tz:0,th:0.62,ph:0.98,r:40},tw=null;
 var walk={x:18,z:9,yaw:-Math.PI/2+0.25,pitch:-0.05,keys:{}};
-function list(){return scen==="D"?NORMAS:PROBS;}
+var TOURD=null;function list(){if(!TOURD)TOURD=ST.map(function(s){return {x:s.x,z:13,t:"Posto "+s.n+" · "+s.t,posto:s,v:[0.55,1.02,7.5]};}).concat(NORMAS);return scen==="D"?TOURD:PROBS;}
 function setOrbCam(){var sp=Math.sin(orb.ph);CAM.position.set(orb.tx+orb.r*sp*Math.sin(orb.th),orb.ty+orb.r*Math.cos(orb.ph),orb.tz+orb.r*sp*Math.cos(orb.th));CAM.lookAt(orb.tx,orb.ty,orb.tz);}
 function setWalkCam(){var w=W(walk.x,walk.z);CAM.position.set(w[0],1.65,w[1]);var d=new T.Vector3(Math.cos(walk.pitch)*Math.sin(walk.yaw),Math.sin(walk.pitch),Math.cos(walk.pitch)*Math.cos(walk.yaw));CAM.lookAt(CAM.position.clone().add(d));}
 function tweenTo(o,dur){var from={tx:orb.tx,ty:orb.ty,tz:orb.tz,th:orb.th,ph:orb.ph,r:orb.r},dth=o.th-from.th;while(dth>Math.PI)dth-=2*Math.PI;while(dth<-Math.PI)dth+=2*Math.PI;o.th=from.th+dth;tw={f:from,t:o,s:performance.now(),d:dur||1500};}
 function overview(){tweenTo({tx:0,ty:0.6,tz:0,th:0.62,ph:0.98,r:Math.max(36,44*Math.max(1,1.4*host.clientHeight/host.clientWidth))},1400);}
 function go(i){var L=list();step=(i+L.length)%L.length;var p=L[step],w=W(p.x,p.z);tweenTo({tx:p.v[3]!=null?W(23.4,10.8)[0]:w[0],ty:p.v[3]||0.8,tz:p.v[3]!=null?W(23.4,10.8)[1]:w[1],th:p.v[0],ph:p.v[1],r:p.v[2]},1600);if(mode==="W")setMode("T");showInfo();}
 function showInfo(){var L=list(),el=$("info");el.style.display=mode==="W"?"none":"";
- if(step<0){el.innerHTML=scen==="D"?'<div class="k">Proposta · visita 3D</div><h2>Linha em sentido único, dentro das normas</h2><p>Linha A com 7 postos, do kit à expedição, e célula de quadros em U. Os pinos laranja mostram o que cada norma pede e como o layout atende.</p><span class="pill">'+NORMAS.length+' pontos de norma</span><span class="pill">NR-10 · 11 · 12 · 17 · 23 · 26</span><span class="pill">ISO 9001 · 14001 · 45001</span>'
+ if(step<0){el.innerHTML=scen==="D"?'<div class="k">Proposta · visita 3D</div><h2>Linha em sentido único, dentro das normas</h2><p>Linha A com 8 postos que seguem o procedimento padrão do skid de incêndio (POP 1 a 16), da conferência à liberação, e célula de quadros em U. O tour passa por cada posto e pelos pontos de norma.</p><span class="pill">8 postos · POP 1 a 16</span><span class="pill">'+NORMAS.length+' pontos de norma</span><span class="pill">NR-10 · 11 · 12 · 17 · 23 · 26</span><span class="pill">ISO 9001 · 14001 · 45001</span>'
   :'<div class="k">Hoje · a partir das fotos</div><h2>Galpão sem fluxo definido</h2><p>Os pinos vermelhos marcam o que aparece nas fotos dos ambientes. Use as setas ou clique em um pino.</p><span class="pill r">'+PROBS.length+' pontos observados</span>';}
- else{var p=L[step];el.innerHTML='<button class="x" id="ix" aria-label="Fechar">×</button><div class="k">'+(scen==="D"?"Ponto de norma ":"Problema ")+(step+1)+" de "+L.length+'</div><h2>'+esc(p.t)+'</h2>'+(scen==="D"?p.n.map(function(n){return '<span class="pill">'+esc(n)+'</span>';}).join("")+'<h4>O que a norma pede</h4><p>'+esc(p.req)+'</p><h4>Como o layout atende</h4><p>'+esc(p.lay)+'</p>':'<p>'+esc(p.txt)+'</p>');
+ else{var p=L[step];el.innerHTML='<button class="x" id="ix" aria-label="Fechar">×</button><div class="k">'+(p.posto?"Procedimento padrão · "+esc(p.posto.pop)+" · ":(scen==="D"?"Ponto de norma · ":"Problema · "))+(step+1)+" de "+L.length+'</div><h2>'+esc(p.t)+'</h2>'+(p.posto?'<h4>O que se faz neste posto</h4><ul style="margin:4px 0 0;padding-left:18px">'+p.posto.it.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':scen==="D"?p.n.map(function(n){return '<span class="pill">'+esc(n)+'</span>';}).join("")+'<h4>O que a norma pede</h4><p>'+esc(p.req)+'</p><h4>Como o layout atende</h4><p>'+esc(p.lay)+'</p>':'<p>'+esc(p.txt)+'</p>');
   $("ix").onclick=function(){step=-1;overview();showInfo();};}
- $("step").textContent=step<0?(scen==="D"?"Visão geral · "+NORMAS.length+" pontos de norma":"Visão geral · "+PROBS.length+" problemas"):(step+1)+" / "+L.length+" · "+L[step].t;
- PINS.forEach(function(s){var on=(s.userData.k==="n"?"D":"A")===scen&&s.userData.i===step;s.scale.set(on?0.07:0.05,on?0.07:0.05,1);});}
+ $("step").textContent=step<0?(scen==="D"?"Visão geral · 8 postos e "+NORMAS.length+" pontos de norma":"Visão geral · "+PROBS.length+" problemas"):(step+1)+" / "+L.length+" · "+L[step].t;
+ PINS.forEach(function(s){var on=(s.userData.k==="n"?"D":"A")===scen&&s.userData.i+(s.userData.k==="n"?ST.length:0)===step;s.scale.set(on?0.07:0.05,on?0.07:0.05,1);});}
 function setScen(v){scen=v;GP.visible=GPin.visible=v==="D";GH.visible=GHin.visible=v==="A";$("sA").setAttribute("aria-pressed",v==="A");$("sD").setAttribute("aria-pressed",v==="D");step=-1;stopAuto();if(mode!=="W")overview();showInfo();}
 function setMode(m){mode=m;["T","W","O"].forEach(function(k){$("m"+k).setAttribute("aria-pressed",k===m);});$("pad").style.display=m==="W"&&("ontouchstart" in window)?"grid":"none";$("bot").style.display=m==="W"?"none":"";
  $("help").innerHTML=m==="W"?"<b>Andar:</b> W A S D ou setas para mover, arraste para olhar. No celular, use as setas na tela.":(m==="O"?"<b>Vista aérea:</b> arraste para girar, role ou pince para aproximar, clique direito ou dois dedos para mover.":"<b>Tour:</b> use as setas ou clique nos pinos numerados. Arraste para girar.");
@@ -374,7 +395,7 @@ R.domElement.addEventListener("contextmenu",function(e){e.preventDefault();});
 R.domElement.addEventListener("wheel",function(e){e.preventDefault();if(mode==="W"){walk.pitch=Math.max(-1.2,Math.min(1.2,walk.pitch-e.deltaY*0.001));return;}tw=null;orb.r=Math.min(70,Math.max(2.5,orb.r*(1+Math.sign(e.deltaY)*0.08)));},{passive:false});
 var ray=new T.Raycaster(),mv=new T.Vector2();
 function pick(e){var r=R.domElement.getBoundingClientRect();mv.x=((e.clientX-r.left)/r.width)*2-1;mv.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mv,CAM);
- var vis=PINS.filter(function(s){return s.parent.visible;});if(GP.visible&&TVS&&ray.intersectObject(TVS,false).length&&!ray.intersectObjects(vis,false).length){openPainel();return;}var h=ray.intersectObjects(vis,false);if(h.length){stopAuto();if(mode==="W")setMode("T");go(h[0].object.userData.i);}}
+ var vis=PINS.filter(function(s){return s.parent.visible;});if(GP.visible&&TVS&&ray.intersectObject(TVS,false).length&&!ray.intersectObjects(vis,false).length){openPainel();return;}var h=ray.intersectObjects(vis,false);if(h.length){stopAuto();if(mode==="W")setMode("T");go(h[0].object.userData.i+(h[0].object.userData.k==="n"?ST.length:0));}}
 R.domElement.addEventListener("mousemove",function(e){if(drag)return;var r=R.domElement.getBoundingClientRect();mv.x=((e.clientX-r.left)/r.width)*2-1;mv.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mv,CAM);var h=ray.intersectObjects(PINS.filter(function(s){return s.parent.visible;}),false);R.domElement.style.cursor=(h.length||(GP.visible&&TVS&&ray.intersectObject(TVS,false).length))?"pointer":(mode==="W"?"crosshair":"grab");});
 window.addEventListener("keydown",function(e){if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;var k=e.key.toLowerCase();
  if(mode==="W"&&["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0){walk.keys[k]=1;e.preventDefault();return;}
