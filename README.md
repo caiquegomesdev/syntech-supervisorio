@@ -4,9 +4,16 @@ Supervisório para acompanhar as Ordens de Produção (Montagem de Quadros/Kits)
 
 **Demo online:** abra o `index.html` publicado no GitHub Pages. Todos os dados da demo são fictícios.
 
+## Acesso à demo
+
+A tela inicial mostra os 24 usuários fictícios (5 gestores e 19 da equipe). Toque no nome e entre com o usuário sugerido e a senha **1234**.
+
+- **Gestores** abrem a visão completa e podem personalizar.
+- **Equipe** vê apenas as OPs e OS atribuídas a si.
+
 ## O que tem
 
-- **Tela inicial dos colaboradores**: cada pessoa toca no próprio nome e vê só as OPs e OS atribuídas a ela, separadas em Atrasadas, Para hoje e Próximas.
+- **Tela inicial com login**: cada pessoa toca no próprio nome, informa usuário e senha e vê só as OPs e OS atribuídas a ela, separadas em Atrasadas, Para hoje e Próximas.
 - **Visão gestor**
   - **Andamento**: uma linha por OP com a sequência Abertura → Orçamento → Solicitação → NF MP → NF PA → OS, tempo de cada passo e prazo.
   - **Calendário** com o prazo das OPs e a previsão das OS.
