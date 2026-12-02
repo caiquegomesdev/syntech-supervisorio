@@ -756,7 +756,7 @@ html.tv .ch-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   <div class="sp"></div>
   <div class="brand" id="brand"></div>
   <div class="live"><span class="lbl" id="upd">-</span><span class="clock" id="clock"></span></div>
-  <a class="ib" id="bLay" href="layout.html" target="_blank" rel="noopener" style="display:none;text-decoration:none" title="Syntech Studio: redesenho de ambientes com IA (NR-12, NR-17, 5S)">Studio IA</a>
+  <a class="ib" id="bLay" href="layout.html" target="_blank" rel="noopener" style="display:none;text-decoration:none" title="Adequa&#231;&#227;o de layout e normas (NR-12, NR-17, ISO, NBR)">Layout e normas</a>
   <button class="ib pri" id="bNova" style="display:none">+ Nova ordem</button>
   <button class="ib cmb" id="bCm" title="Alternar entre a tela dos colaboradores e a vis&#227;o do gestor"></button>
   <button class="ib" id="bRef" title="Atualizar (R)"></button>
