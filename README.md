@@ -1,6 +1,6 @@
 # Syntech · Gestão de produção, serviços e segurança
 
-Plataforma da TW Automação para acompanhar Ordens de Produção e de Serviço (montagem de quadros, manutenção e outros serviços), máquinas e segurança (NR-12), equipe e adequação de layout às normas, integrada ao Sankhya ERP.
+Plataforma da TW Automação para acompanhar Ordens de Produção e de Serviço (montagem de quadros, manutenção e outros serviços), máquinas e segurança (NR-12) e equipe, integrada ao Sankhya ERP.
 
 **Demo online:** abra o `index.html` publicado no GitHub Pages. Todos os dados da demo são fictícios.
 
@@ -29,21 +29,16 @@ A tela inicial mostra 25 usuários: o administrador Caíque Gomes, os gestores J
   - **Calendário** com o prazo das OPs e a previsão das OS.
   - **Planejado x realizado** e "O quê / Onde / Quem / Quando" no detalhe de cada OP.
   - Indicadores **Para hoje** e **Sem responsável**, com aviso de OPs aguardando planejamento.
-  - **Kanban** por etapa, **Painel** com indicadores e tempo médio por processo, **Grade** com colunas configuráveis.
+  - **Kanban** por etapa, **Visão geral** com situação de cada ordem (no prazo, vencendo, atrasada), lista do que precisa de atenção, sugestão automática de responsável e tempo médio por processo, **Grade** com colunas configuráveis.
   - Atribuição de responsável (individual ou em lote).
 - **Tela cheia** para TV da linha, alternando entre as etapas.
 - **Cores por situação**: laranja em andamento, amarelo atenção, vermelho crítico, verde concluído.
 - Personalização completa (tema, etapas, cartões, alertas, equipe) salva no navegador.
 
-## Módulo Layout e normas (`layout.html`)
-
-Diagnóstico por imagem com pontos marcados na foto; antes e depois sobre a foto real; planta 2D arrastável e vista 3D (three.js); projeto do layout por algoritmo ou pelo Claude; checklist de inspeção por norma que alimenta o plano de ação; exportação Excel. Referências: NR-12, NR-17, NR-11, NR-10, NR-26, NR-23, NR-8, ISO 45001, ISO 9001, ISO 14001, NBR 15524, NBR IEC 61439. Diagnóstico preliminar: validar com o SESMT. Rostos e documentos de clientes foram desfocados nas fotos públicas.
-
 ## Estrutura
 
 | Arquivo | Uso |
 |---|---|
-| `layout.html` | Módulo de adequação de layout e normas |
 | `index.html` | Demo standalone (dados fictícios), publicada no GitHub Pages |
 | `dashSupervisorioOP.jsp` | Componente para publicar como dashboard HTML5/JSP no Sankhya |
 | `syntech_logo.svg` | Logo Syntech |
