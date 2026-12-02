@@ -1185,7 +1185,7 @@ function focusHead(k,list){var s=C.statuses[k];if(!s)return "";var late=list.fil
 /* ---------- modo colaborador ---------- */
 function nm(s){return String(s||"").trim().toUpperCase();}
 function equipeList(){
- var base=(C.equipe&&C.equipe.length)?C.equipe:(S.demo?DEMO_GEST.map(function(n,i){return {nome:n,papel:i===0?"admin":"gestor"};}).concat(DEMO_COLAB.map(function(n){return {nome:n,papel:"colab"};})):[]);
+ var base=(C.equipe&&C.equipe.length)?C.equipe:(S.demo?[{nome:"CA\u00cdQUE GOMES",papel:"admin",usuario:"caique.gomes"}].concat(DEMO_GEST.map(function(n){return {nome:n,papel:"gestor"};})).concat(DEMO_COLAB.map(function(n){return {nome:n,papel:"colab"};})):[]);
  var L=base.map(function(p){return {nome:nm(p.nome),cod:p.cod||"",papel:(p.papel==="admin"||p.papel==="gestor")?p.papel:"colab",usuario:p.usuario||"",senha:p.senha||""};}).filter(function(p){return p.nome;}),have={};L.forEach(function(p){have[p.nome]=1;});
  S.rows.forEach(function(r){var n=nm(r._resp);if(n&&!have[n]){have[n]=1;L.push({papel:"colab",nome:n,cod:r.RESP&&/^\d+$/.test(String(r.RESP))&&nm(r.RESPNOME)===n?String(r.RESP):""});}});
  return L.sort(function(a,b){return a.nome>b.nome?1:-1;});
